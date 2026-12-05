@@ -2,11 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Kitty AI Assistant</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23131a26'/%3E%3Cpolygon points='26,56 36,18 60,42' fill='%2338bdf8'/%3E%3Cpolygon points='102,56 92,18 68,42' fill='%2338bdf8'/%3E%3Cpolygon points='33,50 40,26 54,42' fill='%23f472b6'/%3E%3Cpolygon points='95,50 88,26 74,42' fill='%23f472b6'/%3E%3Ccircle cx='64' cy='72' r='40' fill='%23eef3fb'/%3E%3Ccircle cx='49' cy='66' r='6' fill='%230b0f17'/%3E%3Ccircle cx='79' cy='66' r='6' fill='%230b0f17'/%3E%3Ccircle cx='51' cy='64' r='2' fill='%23ffffff'/%3E%3Ccircle cx='81' cy='64' r='2' fill='%23ffffff'/%3E%3Cpolygon points='64,76 58,82 70,82' fill='%23f472b6'/%3E%3Cpath d='M52,88 Q64,96 76,88' stroke='%230b0f17' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3Cline x1='16' y1='72' x2='38' y2='75' stroke='%2394a3b8' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='16' y1='83' x2='38' y2='82' stroke='%2394a3b8' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='112' y1='72' x2='90' y2='75' stroke='%2394a3b8' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='112' y1='83' x2='90' y2='82' stroke='%2394a3b8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23131a26'/%3E%3Cpolygon points='26,56 36,18 60,42' fill='%2338bdf8'/%3E%3Cpolygon points='102,56 92,18 68,42' fill='%2338bdf8'/%3E%3Cpolygon points='33,50 40,26 54,42' fill='%23f472b6'/%3E%3Cpolygon points='95,50 88,26 74,42' fill='%23f472b6'/%3E%3Ccircle cx='64' cy='72' r='40' fill='%23eef3fb'/%3E%3Ccircle cx='49' cy='66' r='6' fill='%230b0f17'/%3E%3Ccircle cx='79' cy='66' r='6' fill='%230b0f17'/%3E%3Ccircle cx='51' cy='64' r='2' fill='%23ffffff'/%3E%3Ccircle cx='81' cy='64' r='2' fill='%23ffffff'/%3E%3Cpolygon points='64,76 58,82 70,82' fill='%23f472b6'/%3E%3Cpath d='M52,88 Q64,96 76,88' stroke='%230b0f17' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
   <meta name="theme-color" content="#131a26" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kitty" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23131a26'/%3E%3Cpolygon points='26,56 36,18 60,42' fill='%2338bdf8'/%3E%3Cpolygon points='102,56 92,18 68,42' fill='%2338bdf8'/%3E%3Cpolygon points='33,50 40,26 54,42' fill='%23f472b6'/%3E%3Cpolygon points='95,50 88,26 74,42' fill='%23f472b6'/%3E%3Ccircle cx='64' cy='72' r='40' fill='%23eef3fb'/%3E%3Ccircle cx='49' cy='66' r='6' fill='%230b0f17'/%3E%3Ccircle cx='79' cy='66' r='6' fill='%230b0f17'/%3E%3Ccircle cx='51' cy='64' r='2' fill='%23ffffff'/%3E%3Ccircle cx='81' cy='64' r='2' fill='%23ffffff'/%3E%3Cpolygon points='64,76 58,82 70,82' fill='%23f472b6'/%3E%3Cpath d='M52,88 Q64,96 76,88' stroke='%230b0f17' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3Cline x1='16' y1='72' x2='38' y2='75' stroke='%2394a3b8' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='16' y1='83' x2='38' y2='82' stroke='%2394a3b8' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='112' y1='72' x2='90' y2='75' stroke='%2394a3b8' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='112' y1='83' x2='90' y2='82' stroke='%2394a3b8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23131a26'/%3E%3Cpolygon points='26,56 36,18 60,42' fill='%2338bdf8'/%3E%3Cpolygon points='102,56 92,18 68,42' fill='%2338bdf8'/%3E%3Cpolygon points='33,50 40,26 54,42' fill='%23f472b6'/%3E%3Cpolygon points='95,50 88,26 74,42' fill='%23f472b6'/%3E%3Ccircle cx='64' cy='72' r='40' fill='%23eef3fb'/%3E%3Ccircle cx='49' cy='66' r='6' fill='%230b0f17'/%3E%3Ccircle cx='79' cy='66' r='6' fill='%230b0f17'/%3E%3Ccircle cx='51' cy='64' r='2' fill='%23ffffff'/%3E%3Ccircle cx='81' cy='64' r='2' fill='%23ffffff'/%3E%3Cpolygon points='64,76 58,82 70,82' fill='%23f472b6'/%3E%3Cpath d='M52,88 Q64,96 76,88' stroke='%230b0f17' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3Cline x1='16' y1='72' x2='38' y2='75' stroke='%2394a3b8' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='16' y1='83' x2='38' y2='82' stroke='%2394a3b8' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='112' y1='72' x2='90' y2='75' stroke='%2394a3b8' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='112' y1='83' x2='90' y2='82' stroke='%2394a3b8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #0b0f17;
@@ -30,7 +33,7 @@
       --danger: #dc2626;
       --border: #cbd5e1;
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
@@ -50,6 +53,9 @@
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 40;
     }
     .brand {
       font-weight: 700;
@@ -59,8 +65,8 @@
       gap: 8px;
     }
     .kitty-avatar {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
@@ -124,6 +130,12 @@
       background: var(--accent-2);
       color: #06180d;
       border-color: var(--accent-2);
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5); }
+      70% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
     }
     .bottom-nav {
       position: fixed;
@@ -189,6 +201,25 @@
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 12px;
+      position: relative;
+    }
+    .welcome-hero {
+      margin: auto;
+      text-align: center;
+      padding: 24px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .welcome-hero h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.02em;
     }
     .msg {
       max-width: 84%;
@@ -367,6 +398,7 @@
       <span class="muted" id="modeBadge">Local Smart</span>
     </div>
     <div class="header-actions">
+      <button class="btn" id="installBtn" style="display:none;" onclick="installPWA()">Install App</button>
       <button class="btn" id="muteBtn" onclick="toggleMute()">Voice On</button>
       <button class="btn" onclick="toggleTheme()">Theme</button>
     </div>
@@ -382,7 +414,28 @@
     </div>
 
     <section class="view active" id="view-chat">
-      <div class="chat-box" id="chatBox"></div>
+      <div class="chat-box" id="chatBox">
+        <div class="welcome-hero" id="welcomeHero">
+          <svg viewBox="0 0 128 128" width="68" height="68" aria-hidden="true">
+            <polygon points="22,58 34,14 60,42" fill="#38bdf8"/>
+            <polygon points="106,58 94,14 68,42" fill="#38bdf8"/>
+            <polygon points="30,52 38,24 53,42" fill="#f472b6"/>
+            <polygon points="98,52 90,24 75,42" fill="#f472b6"/>
+            <circle cx="64" cy="74" r="42" fill="#eef3fb"/>
+            <circle cx="48" cy="68" r="6.5" fill="#0b0f17"/>
+            <circle cx="80" cy="68" r="6.5" fill="#0b0f17"/>
+            <circle cx="50" cy="66" r="2.2" fill="#ffffff"/>
+            <circle cx="82" cy="66" r="2.2" fill="#ffffff"/>
+            <polygon points="64,78 57,85 71,85" fill="#f472b6"/>
+            <path d="M51,91 Q64,100 77,91" stroke="#0b0f17" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <line x1="12" y1="74" x2="36" y2="77" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+            <line x1="12" y1="86" x2="36" y2="85" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+            <line x1="116" y1="74" x2="92" y2="77" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+            <line x1="116" y1="86" x2="92" y2="85" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <h1>Hello Reddy Sai</h1>
+        </div>
+      </div>
       <div class="composer">
         <input type="text" id="chatInput" placeholder="Matladandi / Type cheyandi..." onkeydown="if(event.key==='Enter') sendMessage()" />
         <button class="mic-icon-btn" id="micBtn" type="button" title="Voice input" aria-label="Voice input" onclick="toggleMic()">🎤</button>
@@ -517,6 +570,45 @@
   </nav>
 
   <script>
+    (function setupPWA() {
+      try {
+        const iconSvg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'><rect width='128' height='128' rx='28' fill='#131a26'/><polygon points='26,56 36,18 60,42' fill='#38bdf8'/><polygon points='102,56 92,18 68,42' fill='#38bdf8'/><polygon points='33,50 40,26 54,42' fill='#f472b6'/><polygon points='95,50 88,26 74,42' fill='#f472b6'/><circle cx='64' cy='72' r='40' fill='#eef3fb'/><circle cx='49' cy='66' r='6' fill='#0b0f17'/><circle cx='79' cy='66' r='6' fill='#0b0f17'/><circle cx='51' cy='64' r='2' fill='#ffffff'/><circle cx='81' cy='64' r='2' fill='#ffffff'/><polygon points='64,76 58,82 70,82' fill='#f472b6'/><path d='M52,88 Q64,96 76,88' stroke='#0b0f17' stroke-width='3.5' fill='none' stroke-linecap='round'/></svg>";
+        const iconUrl = 'data:image/svg+xml,' + encodeURIComponent(iconSvg);
+        const manifest = {
+          name: 'Kitty AI Assistant',
+          short_name: 'Kitty',
+          start_url: window.location.href,
+          display: 'standalone',
+          background_color: '#0b0f17',
+          theme_color: '#131a26',
+          icons: [{ src: iconUrl, sizes: '192x192', type: 'image/svg+xml' }, { src: iconUrl, sizes: '512x512', type: 'image/svg+xml' }]
+        };
+        const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(mBlob);
+        document.head.appendChild(link);
+      } catch (e) {}
+    })();
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', function(e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      const btn = document.getElementById('installBtn');
+      if (btn) btn.style.display = 'inline-block';
+    });
+
+    function installPWA() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function() {
+        deferredPrompt = null;
+        const btn = document.getElementById('installBtn');
+        if (btn) btn.style.display = 'none';
+      });
+    }
+
     function pad2(n) { return String(n).padStart(2, '0'); }
     function toDateKey(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
 
@@ -584,8 +676,8 @@
     }
 
     function switchTab(tabName) {
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.toggle('active', b.dataset.tab === tabName); });
+      document.querySelectorAll('.view').forEach(function(v) { v.classList.remove('active'); });
       document.getElementById('view-' + tabName).classList.add('active');
       if (tabName === 'memory') renderMemories();
       if (tabName === 'reminders') renderReminders();
@@ -593,11 +685,11 @@
     }
 
     function detectLang(text) {
-      if (/[ఀ-౿]/.test(text)) return 'te-IN';
-      if (/[ऀ-ॿ]/.test(text)) return 'hi-IN';
+      if (/[\u0C00-\u0C7F]/.test(text)) return 'te-IN';
+      if (/[\u0900-\u097F]/.test(text)) return 'hi-IN';
       const lower = text.toLowerCase();
-      if (/(naku|cheppu|gurthu|pettuko|ela|undhi|enti|namaskaram|bagunnava)/.test(lower)) return 'te-IN';
-      if (/(kya|hai|hoon|yaad|rakhna|batao|kaise|namaste)/.test(lower)) return 'hi-IN';
+      if (/\b(naku|cheppu|gurthu|pettuko|ela|undhi|enti|namaskaram|bagunnava)\b/.test(lower)) return 'te-IN';
+      if (/\b(kya|hai|hoon|yaad|rakhna|batao|kaise|namaste)\b/.test(lower)) return 'hi-IN';
       return 'en-IN';
     }
 
@@ -612,6 +704,8 @@
     }
 
     function addBubble(text, sender, lang) {
+      const hero = document.getElementById('welcomeHero');
+      if (hero) hero.style.display = 'none';
       const box = document.getElementById('chatBox');
       const div = document.createElement('div');
       div.className = 'msg ' + sender;
@@ -625,7 +719,7 @@
       const file = event.target.files && event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = function() {
         state.customAudioData = String(reader.result || '');
         state.customAudioName = file.name;
         try {
@@ -646,7 +740,7 @@
         try {
           state.player = new Audio(state.customAudioData);
           state.player.loop = true;
-          state.player.play().catch(() => startBeepFallback());
+          state.player.play().catch(function() { startBeepFallback(); });
           return;
         } catch (e) {}
       }
@@ -658,7 +752,7 @@
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
         state.audioCtx = new AudioCtx();
-        const beep = () => {
+        const beep = function() {
           if (!state.audioCtx) return;
           const osc = state.audioCtx.createOscillator();
           const gain = state.audioCtx.createGain();
@@ -668,7 +762,7 @@
           osc.connect(gain);
           gain.connect(state.audioCtx.destination);
           osc.start();
-          setTimeout(() => osc.stop(), 350);
+          setTimeout(function() { osc.stop(); }, 350);
         };
         beep();
         state.oscTimer = setInterval(beep, 1000);
@@ -693,8 +787,8 @@
 
     function addReminder(title, timestampMs) {
       const id = Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-      state.reminders.push({ id, title: title || 'Reminder', time: timestampMs, triggered: false });
-      state.reminders.sort((a, b) => a.time - b.time);
+      state.reminders.push({ id: id, title: title || 'Reminder', time: timestampMs, triggered: false });
+      state.reminders.sort(function(a, b) { return a.time - b.time; });
       saveAll();
       renderReminders();
     }
@@ -710,7 +804,7 @@
     }
 
     function deleteReminder(id) {
-      state.reminders = state.reminders.filter(r => r.id !== id);
+      state.reminders = state.reminders.filter(function(r) { return r.id !== id; });
       saveAll();
       renderReminders();
     }
@@ -722,24 +816,24 @@
         list.innerHTML = '<div class="muted">Reminders em levu.</div>';
         return;
       }
-      state.reminders.forEach(r => {
+      state.reminders.forEach(function(r) {
         const div = document.createElement('div');
         div.className = 'item';
         const d = new Date(r.time).toLocaleString();
-        div.innerHTML = `<div><strong>${escapeHtml(r.title)}</strong><div class="muted">${escapeHtml(d)} ${r.triggered ? '(Done)' : ''}</div></div>`;
+        div.innerHTML = '<div><strong>' + escapeHtml(r.title) + '</strong><div class="muted">' + escapeHtml(d) + (r.triggered ? ' (Done)' : '') + '</div></div>';
         const del = document.createElement('button');
         del.className = 'btn';
         del.textContent = 'Delete';
-        del.onclick = () => deleteReminder(r.id);
+        del.onclick = function() { deleteReminder(r.id); };
         div.appendChild(del);
         list.appendChild(div);
       });
     }
 
-    setInterval(() => {
+    setInterval(function() {
       const now = Date.now();
       let changed = false;
-      state.reminders.forEach(r => {
+      state.reminders.forEach(function(r) {
         if (!r.triggered && now >= r.time) {
           r.triggered = true;
           changed = true;
@@ -766,7 +860,7 @@
       document.getElementById('calMonthLabel').textContent = monthNames[state.calMonth] + ' ' + state.calYear;
       const grid = document.getElementById('calGrid');
       grid.innerHTML = '';
-      ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach(d => {
+      ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach(function(d) {
         const dn = document.createElement('div');
         dn.className = 'cal-day-name';
         dn.textContent = d;
@@ -789,7 +883,7 @@
         if (key === state.selectedDate) cell.classList.add('selected');
         if (state.calEvents[key] && state.calEvents[key].length) cell.classList.add('has-event');
         cell.textContent = day;
-        cell.onclick = () => {
+        cell.onclick = function() {
           state.selectedDate = key;
           renderCalendar();
         };
@@ -807,14 +901,14 @@
         list.innerHTML = '<div class="muted">Ee date ki events em levu.</div>';
         return;
       }
-      events.forEach((ev, idx) => {
+      events.forEach(function(ev, idx) {
         const div = document.createElement('div');
         div.className = 'item';
-        div.innerHTML = `<div>${escapeHtml(ev)}</div>`;
+        div.innerHTML = '<div>' + escapeHtml(ev) + '</div>';
         const del = document.createElement('button');
         del.className = 'btn';
         del.textContent = 'Delete';
-        del.onclick = () => {
+        del.onclick = function() {
           state.calEvents[state.selectedDate].splice(idx, 1);
           if (!state.calEvents[state.selectedDate].length) delete state.calEvents[state.selectedDate];
           saveAll();
@@ -852,7 +946,7 @@
     }
 
     function deleteMemory(id) {
-      state.memories = state.memories.filter(m => m.id !== id);
+      state.memories = state.memories.filter(function(m) { return m.id !== id; });
       saveAll();
       renderMemories();
     }
@@ -864,14 +958,14 @@
         list.innerHTML = '<div class="muted">Inka memories em save avaledhu.</div>';
         return;
       }
-      state.memories.forEach(m => {
+      state.memories.forEach(function(m) {
         const div = document.createElement('div');
         div.className = 'item';
-        div.innerHTML = `<div><div>${escapeHtml(m.text)}</div><div class="muted">${escapeHtml(m.date)}</div></div>`;
+        div.innerHTML = '<div><div>' + escapeHtml(m.text) + '</div><div class="muted">' + escapeHtml(m.date) + '</div></div>';
         const del = document.createElement('button');
         del.className = 'btn';
         del.textContent = 'Delete';
-        del.onclick = () => deleteMemory(m.id);
+        del.onclick = function() { deleteMemory(m.id); };
         div.appendChild(del);
         list.appendChild(div);
       });
@@ -882,9 +976,9 @@
       if (minMatch && /(gurthu|remind|alarm|set)/i.test(text)) {
         const mins = parseInt(minMatch[1], 10);
         const label = text.replace(minMatch[0], '').replace(/(gurthu\s*chei|remind\s*me|alarm|set)/gi, '').trim() || (mins + ' mins reminder');
-        return { time: Date.now() + mins * 60000, label };
+        return { time: Date.now() + mins * 60000, label: label };
       }
-      const timeMatch = text.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i);
+      const timeMatch = text.match(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\b/i);
       if (timeMatch && /(gurthu|remind|alarm|ki|ko|at)/i.test(text)) {
         let h = parseInt(timeMatch[1], 10);
         const m = timeMatch[2] ? parseInt(timeMatch[2], 10) : 0;
@@ -895,21 +989,21 @@
         target.setHours(h, m, 0, 0);
         if (target.getTime() <= Date.now()) target.setDate(target.getDate() + 1);
         const label = text.replace(timeMatch[0], '').replace(/(gurthu\s*chei|remind\s*me|alarm|ki|ko|at)/gi, '').trim() || 'Reminder';
-        return { time: target.getTime(), label };
+        return { time: target.getTime(), label: label };
       }
       return null;
     }
 
     async function askExternalBrain(prompt) {
       if (state.settings.brain === 'gemini' && state.settings.geminiKey) {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(state.settings.geminiKey)}`;
+        const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + encodeURIComponent(state.settings.geminiKey);
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
         });
         const data = await res.json();
-        return data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Reply raledhu.';
+        return (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text) || 'Reply raledhu.';
       }
       if (state.settings.brain === 'ollama') {
         const base = (state.settings.ollamaUrl || 'http://localhost:11434').replace(/\/+$/, '');
@@ -917,10 +1011,10 @@
         const res = await fetch(base + '/api/generate', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ model, prompt, stream: false })
+          body: JSON.stringify({ model: model, prompt: prompt, stream: false })
         });
         const data = await res.json();
-        return data?.response || 'Ollama nunchi reply raledhu.';
+        return data.response || 'Ollama nunchi reply raledhu.';
       }
       return null;
     }
@@ -929,10 +1023,10 @@
       const text = rawText.trim();
       const lower = text.toLowerCase();
 
-      if (/^(hi|hello|hey|namaskaram|namaste|vanakkam|yo)/i.test(lower)) {
-        if (lang === 'te-IN') return 'Hi! Nenu Kitty. Cheppandi, em sahayam kavali?';
-        if (lang === 'hi-IN') return 'Hi! Main Kitty hoon. Bataiye, main kya madad kar sakti hoon?';
-        return 'Hi! I am Kitty. How can I help you?';
+      if (/^(hi|hello|hey|namaskaram|namaste|vanakkam|yo)\b/i.test(lower)) {
+        if (lang === 'te-IN') return 'Hello Reddy Sai! Nenu Kitty. Cheppandi, em sahayam kavali?';
+        if (lang === 'hi-IN') return 'Hello Reddy Sai! Main Kitty hoon. Bataiye, main kya madad kar sakti hoon?';
+        return 'Hello Reddy Sai! I am Kitty. How can I help you?';
       }
 
       const memMatch = text.match(/(?:gurthu\s*pettuko|gurthupettuko|remember\s*that|yaad\s*rakhna)\s*(.*)/i);
@@ -949,12 +1043,10 @@
 
       if (/(em\s*gurthu|what\s*do\s*you\s*remember|kya\s*yaad\s*hai)/i.test(lower)) {
         if (!state.memories.length) return 'Inka memories em save avaledhu.';
-        return 'Naaku gurthunnayi:
-' + state.memories.slice(0, 6).map(m => '• ' + m.text).join('
-');
+        return 'Naaku gurthunnayi:\n' + state.memories.slice(0, 6).map(function(m) { return '• ' + m.text; }).join('\n');
       }
 
-      if (/^(time|ippudu\s*time\s*entha|samayam\s*entha|kya\s*time\s*hua)/i.test(lower)) {
+      if (/^(time|ippudu\s*time\s*entha|samayam\s*entha|kya\s*time\s*hua)\b/i.test(lower)) {
         return 'Ippudu time: ' + new Date().toLocaleTimeString();
       }
 
@@ -971,7 +1063,7 @@
         }
       }
 
-      const matchedMem = state.memories.find(m => m.text.toLowerCase().includes(lower));
+      const matchedMem = state.memories.find(function(m) { return m.text.toLowerCase().includes(lower); });
       if (matchedMem) {
         return 'Memory lo idhi undhi: ' + matchedMem.text;
       }
@@ -1001,7 +1093,7 @@
     function toggleMic() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
-        addBubble('Ee browser lo speech recognition support ledhu.', 'bot', 'te-IN');
+        addBubble('Ee browser lo speech recognition support ledhu. Chrome vadandi.', 'bot', 'te-IN');
         return;
       }
       if (state.listening && state.recognition) {
@@ -1013,22 +1105,27 @@
       const rec = new SR();
       rec.interimResults = false;
       rec.maxAlternatives = 1;
-      rec.onresult = (ev) => {
+      rec.onresult = function(ev) {
         const spoken = ev.results[0][0].transcript;
         sendMessage(spoken);
       };
-      rec.onerror = () => {
+      rec.onerror = function() {
         state.listening = false;
         setMicActiveUI(false);
       };
-      rec.onend = () => {
+      rec.onend = function() {
         state.listening = false;
         setMicActiveUI(false);
       };
       state.recognition = rec;
       state.listening = true;
       setMicActiveUI(true);
-      rec.start();
+      try {
+        rec.start();
+      } catch (e) {
+        state.listening = false;
+        setMicActiveUI(false);
+      }
     }
 
     function calcPress(val) {
@@ -1055,7 +1152,9 @@
     }
 
     function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
     }
 
     applyThemeAndHeader();
