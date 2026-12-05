@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kitty AI Assistant</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23131a26'/%3E%3Cpolygon points='26,56 36,18 60,42' fill='%2338bdf8'/%3E%3Cpolygon points='102,56 92,18 68,42' fill='%2338bdf8'/%3E%3Cpolygon points='33,50 40,26 54,42' fill='%23f472b6'/%3E%3Cpolygon points='95,50 88,26 74,42' fill='%23f472b6'/%3E%3Ccircle cx='64' cy='72' r='40' fill='%23eef3fb'/%3E%3Ccircle cx='49' cy='66' r='6' fill='%230b0f17'/%3E%3Ccircle cx='79' cy='66' r='6' fill='%230b0f17'/%3E%3Ccircle cx='51' cy='64' r='2' fill='%23ffffff'/%3E%3Ccircle cx='81' cy='64' r='2' fill='%23ffffff'/%3E%3Cpolygon points='64,76 58,82 70,82' fill='%23f472b6'/%3E%3Cpath d='M52,88 Q64,96 76,88' stroke='%230b0f17' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3Cline x1='16' y1='72' x2='38' y2='75' stroke='%2394a3b8' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='16' y1='83' x2='38' y2='82' stroke='%2394a3b8' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='112' y1='72' x2='90' y2='75' stroke='%2394a3b8' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='112' y1='83' x2='90' y2='82' stroke='%2394a3b8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23131a26'/%3E%3Cpolygon points='26,56 36,18 60,42' fill='%2338bdf8'/%3E%3Cpolygon points='102,56 92,18 68,42' fill='%2338bdf8'/%3E%3Cpolygon points='33,50 40,26 54,42' fill='%23f472b6'/%3E%3Cpolygon points='95,50 88,26 74,42' fill='%23f472b6'/%3E%3Ccircle cx='64' cy='72' r='40' fill='%23eef3fb'/%3E%3Ccircle cx='49' cy='66' r='6' fill='%230b0f17'/%3E%3Ccircle cx='79' cy='66' r='6' fill='%230b0f17'/%3E%3Ccircle cx='51' cy='64' r='2' fill='%23ffffff'/%3E%3Ccircle cx='81' cy='64' r='2' fill='%23ffffff'/%3E%3Cpolygon points='64,76 58,82 70,82' fill='%23f472b6'/%3E%3Cpath d='M52,88 Q64,96 76,88' stroke='%230b0f17' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#131a26" />
   <style>
     :root {
       --bg: #0b0f17;
@@ -36,6 +39,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      padding-bottom: 72px;
     }
     header {
       background: var(--panel);
@@ -54,9 +58,21 @@
       align-items: center;
       gap: 8px;
     }
+    .kitty-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
     .dot {
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--accent-2);
     }
@@ -90,27 +106,58 @@
       border-color: var(--accent-2);
       font-weight: 600;
     }
-    .tabs {
-      display: flex;
-      gap: 6px;
-      padding: 10px 16px 0;
-      background: var(--bg);
-      flex-wrap: wrap;
-    }
-    .tab {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 10px 10px 0 0;
-      cursor: pointer;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-    .tab.active {
+    .mic-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
       background: var(--panel-2);
-      color: var(--text);
-      border-bottom-color: var(--panel-2);
-      font-weight: 600;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .mic-icon-btn:hover { border-color: var(--accent); }
+    .mic-icon-btn.active {
+      background: var(--accent-2);
+      color: #06180d;
+      border-color: var(--accent-2);
+    }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      z-index: 50;
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 0.7rem;
+      padding: 4px 2px;
+    }
+    .nav-btn .ico {
+      font-size: 1.15rem;
+      line-height: 1.1;
+    }
+    .nav-btn.active {
+      color: var(--accent);
+      font-weight: 700;
+      background: var(--panel-2);
     }
     main {
       flex: 1;
@@ -132,8 +179,8 @@
     }
     .chat-box {
       flex: 1;
-      min-height: 320px;
-      max-height: 55vh;
+      min-height: 360px;
+      max-height: 64vh;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -234,29 +281,96 @@
       gap: 10px;
     }
     .alarm-banner.show { display: flex; }
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+    .cal-day-name {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 4px 0;
+    }
+    .cal-cell {
+      padding: 9px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      cursor: pointer;
+      font-size: 0.9rem;
+      position: relative;
+    }
+    .cal-cell.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+    }
+    .cal-cell.today {
+      border-color: var(--accent-2);
+      font-weight: 700;
+    }
+    .cal-cell.selected {
+      background: var(--accent);
+      color: #061018;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .cal-cell.has-event::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      position: absolute;
+      bottom: 3px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .cal-cell.selected.has-event::after {
+      background: #061018;
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">
+      <span class="kitty-avatar" aria-hidden="true">
+        <svg viewBox="0 0 128 128" width="30" height="30">
+          <polygon points="22,58 34,14 60,42" fill="#38bdf8"/>
+          <polygon points="106,58 94,14 68,42" fill="#38bdf8"/>
+          <polygon points="30,52 38,24 53,42" fill="#f472b6"/>
+          <polygon points="98,52 90,24 75,42" fill="#f472b6"/>
+          <circle cx="64" cy="74" r="42" fill="#eef3fb"/>
+          <circle cx="48" cy="68" r="6.5" fill="#0b0f17"/>
+          <circle cx="80" cy="68" r="6.5" fill="#0b0f17"/>
+          <circle cx="50" cy="66" r="2.2" fill="#ffffff"/>
+          <circle cx="82" cy="66" r="2.2" fill="#ffffff"/>
+          <polygon points="64,78 57,85 71,85" fill="#f472b6"/>
+          <path d="M51,91 Q64,100 77,91" stroke="#0b0f17" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <line x1="12" y1="74" x2="36" y2="77" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+          <line x1="12" y1="86" x2="36" y2="85" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+          <line x1="116" y1="74" x2="92" y2="77" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+          <line x1="116" y1="86" x2="92" y2="85" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </span>
       <span class="dot" id="statusDot"></span>
       <span>Kitty</span>
       <span class="muted" id="modeBadge">Local Smart</span>
     </div>
     <div class="header-actions">
-      <button class="btn" id="micBtn" onclick="toggleMic()">Mic Off</button>
       <button class="btn" id="muteBtn" onclick="toggleMute()">Voice On</button>
       <button class="btn" onclick="toggleTheme()">Theme</button>
     </div>
   </header>
-
-  <div class="tabs">
-    <button class="tab active" data-tab="chat" onclick="switchTab('chat')">Chat</button>
-    <button class="tab" data-tab="reminders" onclick="switchTab('reminders')">Reminders</button>
-    <button class="tab" data-tab="memory" onclick="switchTab('memory')">Memory</button>
-    <button class="tab" data-tab="tools" onclick="switchTab('tools')">Tools</button>
-    <button class="tab" data-tab="settings" onclick="switchTab('settings')">Settings</button>
-  </div>
 
   <main>
     <div class="alarm-banner" id="alarmBanner">
@@ -271,7 +385,8 @@
       <div class="chat-box" id="chatBox"></div>
       <div class="composer">
         <input type="text" id="chatInput" placeholder="Matladandi / Type cheyandi..." onkeydown="if(event.key==='Enter') sendMessage()" />
-        <button class="btn primary" onclick="sendMessage()">Send</button>
+        <button class="mic-icon-btn" id="micBtn" type="button" title="Voice input" aria-label="Voice input" onclick="toggleMic()">🎤</button>
+        <button class="btn primary" type="button" onclick="sendMessage()">Send</button>
       </div>
     </section>
 
@@ -288,6 +403,25 @@
           <span class="muted" id="audioStatus">Default tone</span>
         </div>
         <div class="list" id="reminderList"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-calendar">
+      <div class="card">
+        <div class="cal-header">
+          <button class="btn" onclick="changeCalMonth(-1)">◀ Prev</button>
+          <strong id="calMonthLabel">Month Year</strong>
+          <button class="btn" onclick="changeCalMonth(1)">Next ▶</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="row" style="margin-top:14px;">
+          <span class="muted" id="selectedDateLabel">Selected Date:</span>
+        </div>
+        <div class="row">
+          <input type="text" id="calEventInput" placeholder="Ee date ki event / note add cheyandi..." style="flex:1; min-width:200px; padding:8px; border-radius:8px; border:1px solid var(--border); background:var(--panel-2);" onkeydown="if(event.key==='Enter') addCalEventUI()" />
+          <button class="btn primary" onclick="addCalEventUI()">Save Event</button>
+        </div>
+        <div class="list" id="calEventList"></div>
       </div>
     </section>
 
@@ -355,13 +489,48 @@
     </section>
   </main>
 
+  <nav class="bottom-nav" aria-label="Bottom Navigation">
+    <button class="nav-btn active" data-tab="chat" onclick="switchTab('chat')">
+      <span class="ico">💬</span>
+      <span>Chat</span>
+    </button>
+    <button class="nav-btn" data-tab="reminders" onclick="switchTab('reminders')">
+      <span class="ico">⏰</span>
+      <span>Alarm</span>
+    </button>
+    <button class="nav-btn" data-tab="calendar" onclick="switchTab('calendar')">
+      <span class="ico">📅</span>
+      <span>Calendar</span>
+    </button>
+    <button class="nav-btn" data-tab="memory" onclick="switchTab('memory')">
+      <span class="ico">🧠</span>
+      <span>Memory</span>
+    </button>
+    <button class="nav-btn" data-tab="tools" onclick="switchTab('tools')">
+      <span class="ico">🧮</span>
+      <span>Calculator</span>
+    </button>
+    <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">
+      <span class="ico">⚙️</span>
+      <span>Settings</span>
+    </button>
+  </nav>
+
   <script>
+    function pad2(n) { return String(n).padStart(2, '0'); }
+    function toDateKey(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+
+    const todayObj = new Date();
     const state = {
       memories: JSON.parse(localStorage.getItem('kitty_memories') || '[]'),
       reminders: JSON.parse(localStorage.getItem('kitty_reminders') || '[]'),
+      calEvents: JSON.parse(localStorage.getItem('kitty_cal_events') || '{}'),
       settings: JSON.parse(localStorage.getItem('kitty_settings') || '{"brain":"local","geminiKey":"","ollamaUrl":"http://localhost:11434","ollamaModel":"llama3.2","theme":"dark","muted":false}'),
       customAudioData: localStorage.getItem('kitty_custom_audio') || '',
       customAudioName: localStorage.getItem('kitty_custom_audio_name') || '',
+      calYear: todayObj.getFullYear(),
+      calMonth: todayObj.getMonth(),
+      selectedDate: toDateKey(todayObj),
       listening: false,
       recognition: null,
       audioCtx: null,
@@ -372,6 +541,7 @@
     function saveAll() {
       localStorage.setItem('kitty_memories', JSON.stringify(state.memories));
       localStorage.setItem('kitty_reminders', JSON.stringify(state.reminders));
+      localStorage.setItem('kitty_cal_events', JSON.stringify(state.calEvents));
       localStorage.setItem('kitty_settings', JSON.stringify(state.settings));
     }
 
@@ -414,19 +584,20 @@
     }
 
     function switchTab(tabName) {
-      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tabName));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById('view-' + tabName).classList.add('active');
       if (tabName === 'memory') renderMemories();
       if (tabName === 'reminders') renderReminders();
+      if (tabName === 'calendar') renderCalendar();
     }
 
     function detectLang(text) {
-      if (/[\u0C00-\u0C7F]/.test(text)) return 'te-IN';
-      if (/[\u0900-\u097F]/.test(text)) return 'hi-IN';
+      if (/[ఀ-౿]/.test(text)) return 'te-IN';
+      if (/[ऀ-ॿ]/.test(text)) return 'hi-IN';
       const lower = text.toLowerCase();
-      if (/\b(naku|cheppu|gurthu|pettuko|ela|undhi|enti|namaskaram|bagunnava)\b/.test(lower)) return 'te-IN';
-      if (/\b(kya|hai|hoon|yaad|rakhna|batao|kaise|namaste)\b/.test(lower)) return 'hi-IN';
+      if (/(naku|cheppu|gurthu|pettuko|ela|undhi|enti|namaskaram|bagunnava)/.test(lower)) return 'te-IN';
+      if (/(kya|hai|hoon|yaad|rakhna|batao|kaise|namaste)/.test(lower)) return 'hi-IN';
       return 'en-IN';
     }
 
@@ -583,6 +754,88 @@
       }
     }, 1000);
 
+    function changeCalMonth(delta) {
+      state.calMonth += delta;
+      if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
+      if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; }
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      document.getElementById('calMonthLabel').textContent = monthNames[state.calMonth] + ' ' + state.calYear;
+      const grid = document.getElementById('calGrid');
+      grid.innerHTML = '';
+      ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach(d => {
+        const dn = document.createElement('div');
+        dn.className = 'cal-day-name';
+        dn.textContent = d;
+        grid.appendChild(dn);
+      });
+      const firstDay = new Date(state.calYear, state.calMonth, 1).getDay();
+      const daysInMonth = new Date(state.calYear, state.calMonth + 1, 0).getDate();
+      const todayKey = toDateKey(new Date());
+
+      for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'cal-cell empty';
+        grid.appendChild(empty);
+      }
+      for (let day = 1; day <= daysInMonth; day++) {
+        const key = state.calYear + '-' + pad2(state.calMonth + 1) + '-' + pad2(day);
+        const cell = document.createElement('div');
+        cell.className = 'cal-cell';
+        if (key === todayKey) cell.classList.add('today');
+        if (key === state.selectedDate) cell.classList.add('selected');
+        if (state.calEvents[key] && state.calEvents[key].length) cell.classList.add('has-event');
+        cell.textContent = day;
+        cell.onclick = () => {
+          state.selectedDate = key;
+          renderCalendar();
+        };
+        grid.appendChild(cell);
+      }
+      renderCalEvents();
+    }
+
+    function renderCalEvents() {
+      document.getElementById('selectedDateLabel').textContent = 'Selected Date: ' + state.selectedDate;
+      const list = document.getElementById('calEventList');
+      list.innerHTML = '';
+      const events = state.calEvents[state.selectedDate] || [];
+      if (!events.length) {
+        list.innerHTML = '<div class="muted">Ee date ki events em levu.</div>';
+        return;
+      }
+      events.forEach((ev, idx) => {
+        const div = document.createElement('div');
+        div.className = 'item';
+        div.innerHTML = `<div>${escapeHtml(ev)}</div>`;
+        const del = document.createElement('button');
+        del.className = 'btn';
+        del.textContent = 'Delete';
+        del.onclick = () => {
+          state.calEvents[state.selectedDate].splice(idx, 1);
+          if (!state.calEvents[state.selectedDate].length) delete state.calEvents[state.selectedDate];
+          saveAll();
+          renderCalendar();
+        };
+        div.appendChild(del);
+        list.appendChild(div);
+      });
+    }
+
+    function addCalEventUI() {
+      const inp = document.getElementById('calEventInput');
+      const val = inp.value.trim();
+      if (!val) return;
+      if (!state.calEvents[state.selectedDate]) state.calEvents[state.selectedDate] = [];
+      state.calEvents[state.selectedDate].push(val);
+      inp.value = '';
+      saveAll();
+      renderCalendar();
+    }
+
     function saveMemory(text) {
       const clean = text.trim();
       if (!clean) return;
@@ -631,7 +884,7 @@
         const label = text.replace(minMatch[0], '').replace(/(gurthu\s*chei|remind\s*me|alarm|set)/gi, '').trim() || (mins + ' mins reminder');
         return { time: Date.now() + mins * 60000, label };
       }
-      const timeMatch = text.match(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\b/i);
+      const timeMatch = text.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i);
       if (timeMatch && /(gurthu|remind|alarm|ki|ko|at)/i.test(text)) {
         let h = parseInt(timeMatch[1], 10);
         const m = timeMatch[2] ? parseInt(timeMatch[2], 10) : 0;
@@ -676,7 +929,7 @@
       const text = rawText.trim();
       const lower = text.toLowerCase();
 
-      if (/^(hi|hello|hey|namaskaram|namaste|vanakkam|yo)\b/i.test(lower)) {
+      if (/^(hi|hello|hey|namaskaram|namaste|vanakkam|yo)/i.test(lower)) {
         if (lang === 'te-IN') return 'Hi! Nenu Kitty. Cheppandi, em sahayam kavali?';
         if (lang === 'hi-IN') return 'Hi! Main Kitty hoon. Bataiye, main kya madad kar sakti hoon?';
         return 'Hi! I am Kitty. How can I help you?';
@@ -696,11 +949,17 @@
 
       if (/(em\s*gurthu|what\s*do\s*you\s*remember|kya\s*yaad\s*hai)/i.test(lower)) {
         if (!state.memories.length) return 'Inka memories em save avaledhu.';
-        return 'Naaku gurthunnayi:\n' + state.memories.slice(0, 6).map(m => '• ' + m.text).join('\n');
+        return 'Naaku gurthunnayi:
+' + state.memories.slice(0, 6).map(m => '• ' + m.text).join('
+');
       }
 
-      if (/^(time|ippudu\s*time\s*entha|samayam\s*entha|kya\s*time\s*hua)\b/i.test(lower)) {
+      if (/^(time|ippudu\s*time\s*entha|samayam\s*entha|kya\s*time\s*hua)/i.test(lower)) {
         return 'Ippudu time: ' + new Date().toLocaleTimeString();
+      }
+
+      if (/(today\s*date|ee\s*roju\s*date|aaj\s*ki\s*tarikh|date\s*enti)/i.test(lower)) {
+        return 'Ee roju date: ' + new Date().toDateString();
       }
 
       if (state.settings.brain === 'gemini' || state.settings.brain === 'ollama') {
@@ -717,9 +976,15 @@
         return 'Memory lo idhi undhi: ' + matchedMem.text;
       }
 
-      if (lang === 'te-IN') return 'Arthamayyindi: "' + text + '". Ippudu local mode lo unnanu — reminder, memory, leda Settings lo API/Ollama set chesi inkonchem details adagachu.';
-      if (lang === 'hi-IN') return 'Samajh gayi: "' + text + '". Abhi main local mode mein hoon — reminder, yaad rakhne ki cheez, ya Settings mein API/Ollama jod kar aur pooch sakte hain.';
-      return 'Got it: "' + text + '". Currently running in Local Smart mode—you can set reminders, save memories, or connect Gemini/Ollama in Settings.';
+      if (lang === 'te-IN') return 'Arthamayyindi: "' + text + '". Ippudu local mode lo unnanu — reminder, calendar, memory, leda Settings lo API/Ollama set chesi inkonchem details adagachu.';
+      if (lang === 'hi-IN') return 'Samajh gayi: "' + text + '". Abhi main local mode mein hoon — reminder, calendar, yaad rakhne ki cheez, ya Settings mein API/Ollama jod kar aur pooch sakte hain.';
+      return 'Got it: "' + text + '". Currently running in Local Smart mode—you can set reminders, use the calendar, save memories, or connect Gemini/Ollama in Settings.';
+    }
+
+    function setMicActiveUI(active) {
+      const btn = document.getElementById('micBtn');
+      btn.classList.toggle('active', active);
+      btn.textContent = active ? '⏹' : '🎤';
     }
 
     async function sendMessage(overrideText) {
@@ -742,8 +1007,7 @@
       if (state.listening && state.recognition) {
         state.recognition.stop();
         state.listening = false;
-        document.getElementById('micBtn').textContent = 'Mic Off';
-        document.getElementById('micBtn').classList.remove('active');
+        setMicActiveUI(false);
         return;
       }
       const rec = new SR();
@@ -755,18 +1019,15 @@
       };
       rec.onerror = () => {
         state.listening = false;
-        document.getElementById('micBtn').textContent = 'Mic Off';
-        document.getElementById('micBtn').classList.remove('active');
+        setMicActiveUI(false);
       };
       rec.onend = () => {
         state.listening = false;
-        document.getElementById('micBtn').textContent = 'Mic Off';
-        document.getElementById('micBtn').classList.remove('active');
+        setMicActiveUI(false);
       };
       state.recognition = rec;
       state.listening = true;
-      document.getElementById('micBtn').textContent = 'Listening...';
-      document.getElementById('micBtn').classList.add('active');
+      setMicActiveUI(true);
       rec.start();
     }
 
@@ -800,7 +1061,7 @@
     applyThemeAndHeader();
     renderMemories();
     renderReminders();
-    addBubble('Hi! Nenu Kitty. PIN lock ledhu, main screen clean ga undi — "hi" ani cheppandi, reminder set cheyandi, leda "Gurthu pettuko..." ani cheppandi.', 'bot', 'te-IN');
+    renderCalendar();
   </script>
 </body>
 </html>
