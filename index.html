@@ -55,6 +55,7 @@
     button:hover { border-color: var(--accent); }
     button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
     button.danger { border-color: var(--danger); color: var(--danger); }
+    button.listening { background: var(--danger); color: #fff; border-color: var(--danger); }
     input:focus, textarea:focus, select:focus { border-color: var(--accent); }
 
     .app-body { flex: 1; display: flex; min-height: 0; position: relative; }
@@ -317,8 +318,8 @@
         </select>
       </div>
       <div class="modal-row hidden" id="ollamaFields">
-        <label>Ollama Base URL</label>
-        <input id="ollamaUrlInput" placeholder="http://localhost:11434" />
+        <label>Ollama / Backend Base URL</label>
+        <input id="ollamaUrlInput" placeholder="http://localhost:3000" />
         <label style="margin-top:6px;">Ollama Model</label>
         <input id="ollamaModelInput" placeholder="llama3.2:3b" />
       </div>
@@ -336,7 +337,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'kitty_ai_v3';
+    const STORAGE_KEY = 'kitty_ai_v3_3';
     const defaultState = {
       theme: 'dark',
       greeting: 'hello Reddy sai',
@@ -344,7 +345,7 @@
       provider: 'gemini',
       apiKey: '',
       model: 'gemini-3.5-flash-lite',
-      ollamaUrl: 'http://localhost:11434',
+      ollamaUrl: 'http://localhost:3000',
       ollamaModel: 'llama3.2:3b',
       rules: 'You are Kitty, a helpful personal AI assistant across languages.',
       webSearch: false,
@@ -363,21 +364,22 @@
     let alarmAudioPlayer = null;
     let mediaRecorder = null;
     let recordedChunks = [];
+    let activeSpeechRec = null;
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(defaultState);
-        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
-      } catch {
-        return structuredClone(defaultState);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        return Object.assign(JSON.parse(JSON.stringify(defaultState)), JSON.parse(raw));
+      } catch (err) {
+        return JSON.parse(JSON.stringify(defaultState));
       }
     }
 
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch {
+      } catch (err) {
         alert('Storage limit reached. Try removing large local song or media.');
       }
     }
@@ -412,11 +414,11 @@
     const docInput = document.getElementById('docInput');
     const cameraInput = document.getElementById('cameraInput');
 
-    plusBtn.onclick = (e) => {
+    plusBtn.onclick = function(e) {
       e.stopPropagation();
       plusMenu.classList.toggle('show');
     };
-    document.addEventListener('click', (e) => {
+    document.addEventListener('click', function(e) {
       if (!plusMenu.contains(e.target) && e.target !== plusBtn) {
         plusMenu.classList.remove('show');
       }
@@ -442,7 +444,7 @@
       htmlEl.setAttribute('data-theme', state.theme);
       greetingText.textContent = state.greeting || 'hello Reddy sai';
       kittyAvatar.textContent = state.icon || '🐱';
-      searchToggleChip.textContent = `🌐 Web Search: ${state.webSearch ? 'ON' : 'OFF'}`;
+      searchToggleChip.textContent = '🌐 Web Search: ' + (state.webSearch ? 'ON' : 'OFF');
       searchToggleChip.classList.toggle('active', state.webSearch);
       document.querySelectorAll('.chip[data-preset]:not(#searchToggleChip)').forEach(ch => {
         ch.classList.toggle('active', ch.dataset.preset === state.preset);
@@ -467,8 +469,8 @@
 
         const titleBtn = document.createElement('button');
         titleBtn.style.cssText = 'background:none;border:none;padding:0;text-align:left;font-weight:600;flex:1;';
-        titleBtn.textContent = `${chat.pinned ? '📌 ' : ''}${chat.title}`;
-        titleBtn.onclick = () => {
+        titleBtn.textContent = (chat.pinned ? '📌 ' : '') + chat.title;
+        titleBtn.onclick = function() {
           state.activeChatId = chat.id;
           saveState();
           renderAll();
@@ -482,12 +484,12 @@
         const pinBtn = document.createElement('button');
         pinBtn.className = 'icon-btn';
         pinBtn.textContent = chat.pinned ? '📍' : '📌';
-        pinBtn.onclick = () => { chat.pinned = !chat.pinned; saveState(); renderChats(); };
+        pinBtn.onclick = function() { chat.pinned = !chat.pinned; saveState(); renderChats(); };
 
         const renBtn = document.createElement('button');
         renBtn.className = 'icon-btn';
         renBtn.textContent = '✏️';
-        renBtn.onclick = () => {
+        renBtn.onclick = function() {
           const nextTitle = prompt('Rename chat:', chat.title);
           if (nextTitle && nextTitle.trim()) { chat.title = nextTitle.trim(); saveState(); renderChats(); }
         };
@@ -495,9 +497,9 @@
         const delBtn = document.createElement('button');
         delBtn.className = 'icon-btn danger';
         delBtn.textContent = '🗑️';
-        delBtn.onclick = () => {
+        delBtn.onclick = function() {
           state.chats = state.chats.filter(c => c.id !== chat.id);
-          if (state.activeChatId === chat.id) state.activeChatId = state.chats[0]?.id || null;
+          if (state.activeChatId === chat.id) state.activeChatId = state.chats[0] ? state.chats[0].id : null;
           saveState();
           renderAll();
         };
@@ -516,17 +518,14 @@
       if (!chat.messages.length) {
         const empty = document.createElement('div');
         empty.className = 'empty-state';
-        empty.innerHTML = `
-          <div class="empty-icon">${state.icon || '🐱'}</div>
-          <div class="empty-greeting">${state.greeting || 'hello Reddy sai'}</div>
-        `;
+        empty.innerHTML = '<div class="empty-icon">' + (state.icon || '🐱') + '</div><div class="empty-greeting">' + (state.greeting || 'hello Reddy sai') + '</div>';
         chatStream.appendChild(empty);
         return;
       }
 
       chat.messages.forEach((m, idx) => {
         const div = document.createElement('div');
-        div.className = `msg ${m.role === 'user' ? 'user' : 'ai'}`;
+        div.className = 'msg ' + (m.role === 'user' ? 'user' : 'ai');
         div.textContent = m.text;
 
         if (Array.isArray(m.attachments) && m.attachments.length) {
@@ -535,7 +534,7 @@
           m.attachments.forEach(a => {
             const tag = document.createElement('span');
             tag.className = 'msg-file-tag';
-            tag.textContent = `📎 ${a.name}`;
+            tag.textContent = '📎 ' + a.name;
             fBox.appendChild(tag);
           });
           div.appendChild(fBox);
@@ -550,7 +549,7 @@
             a.href = s.uri;
             a.target = '_blank';
             a.rel = 'noopener noreferrer';
-            a.textContent = `🔗 ${s.title || new URL(s.uri).hostname}`;
+            a.textContent = '🔗 ' + (s.title || s.uri);
             box.appendChild(a);
           });
           div.appendChild(box);
@@ -561,7 +560,7 @@
           regen.className = 'icon-btn';
           regen.style.marginTop = '8px';
           regen.textContent = '🔄 Regenerate';
-          regen.onclick = () => regenerateLast();
+          regen.onclick = function() { regenerateLast(); };
           div.appendChild(document.createElement('br'));
           div.appendChild(regen);
         }
@@ -585,12 +584,12 @@
         const ctxBtn = document.createElement('button');
         ctxBtn.className = 'icon-btn';
         ctxBtn.textContent = n.useInChat ? '✅ In AI Context' : '➕ Use in Chat';
-        ctxBtn.onclick = () => { n.useInChat = !n.useInChat; saveState(); renderNotes(); };
+        ctxBtn.onclick = function() { n.useInChat = !n.useInChat; saveState(); renderNotes(); };
 
         const delBtn = document.createElement('button');
         delBtn.className = 'icon-btn danger';
         delBtn.textContent = '✕';
-        delBtn.onclick = () => { state.notes = state.notes.filter(x => x.id !== n.id); saveState(); renderNotes(); };
+        delBtn.onclick = function() { state.notes = state.notes.filter(x => x.id !== n.id); saveState(); renderNotes(); };
 
         row.append(ctxBtn, delBtn);
         card.append(txt, row);
@@ -617,7 +616,7 @@
       const b = document.createElement('button');
       b.textContent = k;
       if (k === '=') b.classList.add('primary');
-      b.onclick = () => {
+      b.onclick = function() {
         if (k === 'C') {
           calcDisplay.value = '0';
           calcExpr.textContent = '';
@@ -630,7 +629,7 @@
         if (k === '%') {
           const num = parseFloat(calcDisplay.value);
           if (!Number.isNaN(num)) {
-            calcExpr.textContent = `${num}%`;
+            calcExpr.textContent = num + '%';
             calcDisplay.value = String(num / 100);
           }
           return;
@@ -641,7 +640,7 @@
             const safe = rawExpr.replace(/[^0-9+\-*/(). ]/g, '');
             calcExpr.textContent = calcDisplay.value + ' =';
             calcDisplay.value = String(Function('"use strict";return (' + safe + ')')());
-          } catch {
+          } catch (err) {
             calcDisplay.value = 'Error';
           }
           return;
@@ -664,11 +663,11 @@
       list.forEach((ev, idx) => {
         const row = document.createElement('div');
         row.className = 'row-between';
-        row.innerHTML = `<span>• ${ev}</span>`;
+        row.innerHTML = '<span>• ' + ev + '</span>';
         const rm = document.createElement('button');
         rm.className = 'icon-btn danger';
         rm.textContent = '✕';
-        rm.onclick = () => {
+        rm.onclick = function() {
           state.events[d].splice(idx, 1);
           saveState();
           renderEvents();
@@ -678,7 +677,7 @@
       });
     }
 
-    document.getElementById('addCalEventBtn').onclick = () => {
+    document.getElementById('addCalEventBtn').onclick = function() {
       const d = calDate.value;
       const t = calEventText.value.trim();
       if (!d || !t) return;
@@ -704,10 +703,10 @@
 
     function playTone(type) {
       stopAlarmAudio();
-      if (type === 'custom' && state.customSong?.dataUrl) {
+      if (type === 'custom' && state.customSong && state.customSong.dataUrl) {
         alarmAudioPlayer = new Audio(state.customSong.dataUrl);
         alarmAudioPlayer.loop = true;
-        alarmAudioPlayer.play().catch(() => {});
+        alarmAudioPlayer.play().catch(function(){});
         return;
       }
       try {
@@ -721,10 +720,10 @@
         gain.gain.setValueAtTime(0.15, ctx.currentTime);
         osc.start();
         osc.stop(ctx.currentTime + 1.0);
-      } catch {}
+      } catch (err) {}
     }
 
-    songFileInput.onchange = () => {
+    songFileInput.onchange = function() {
       const file = songFileInput.files[0];
       if (!file) return;
       if (file.size > 4 * 1024 * 1024) {
@@ -733,7 +732,7 @@
         return;
       }
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = function() {
         state.customSong = { name: file.name, dataUrl: reader.result };
         saveState();
         renderSongInfo();
@@ -742,10 +741,10 @@
     };
 
     function renderSongInfo() {
-      songNameLabel.textContent = state.customSong?.name ? `🎵 ${state.customSong.name}` : 'No local song selected';
+      songNameLabel.textContent = (state.customSong && state.customSong.name) ? ('🎵 ' + state.customSong.name) : 'No local song selected';
     }
 
-    document.getElementById('testSongBtn').onclick = () => {
+    document.getElementById('testSongBtn').onclick = function() {
       const selectedTone = document.getElementById('remTone').value;
       playTone(selectedTone === 'custom' && !state.customSong ? 'bell' : selectedTone);
     };
@@ -757,11 +756,11 @@
       state.reminders.forEach(r => {
         const row = document.createElement('div');
         row.className = 'row-between';
-        row.innerHTML = `<span>${r.fired ? '✅' : '⏰'} ${r.title} <span class="muted">(${r.time.replace('T', ' ')})</span></span>`;
+        row.innerHTML = '<span>' + (r.fired ? '✅ ' : '⏰ ') + r.title + ' <span class="muted">(' + r.time.replace('T', ' ') + ')</span></span>';
         const del = document.createElement('button');
         del.className = 'icon-btn danger';
         del.textContent = '✕';
-        del.onclick = () => {
+        del.onclick = function() {
           state.reminders = state.reminders.filter(x => x.id !== r.id);
           saveState();
           renderReminders();
@@ -771,13 +770,13 @@
       });
     }
 
-    document.getElementById('addRemBtn').onclick = () => {
+    document.getElementById('addRemBtn').onclick = function() {
       const title = document.getElementById('remTitle').value.trim();
       const time = document.getElementById('remTime').value;
       const tone = document.getElementById('remTone').value;
       if (!title || !time) return;
       if ('Notification' in window && Notification.permission === 'default') {
-        Notification.requestPermission().catch(() => {});
+        Notification.requestPermission().catch(function(){});
       }
       state.reminders.push({ id: 'r_' + Date.now(), title, time, tone, fired: false });
       document.getElementById('remTitle').value = '';
@@ -785,7 +784,7 @@
       renderReminders();
     };
 
-    setInterval(() => {
+    setInterval(function() {
       const now = Date.now();
       let changed = false;
       state.reminders.forEach(r => {
@@ -807,12 +806,12 @@
     async function handleFileList(files) {
       for (const file of files) {
         if (file.size > 15 * 1024 * 1024) {
-          alert(`File "${file.name}" is larger than 15MB.`);
+          alert('File "' + file.name + '" is larger than 15MB.');
           continue;
         }
         const base64 = await new Promise((res, rej) => {
           const reader = new FileReader();
-          reader.onload = () => res(reader.result.split(',')[1]);
+          reader.onload = function() { res(reader.result.split(',')[1]); };
           reader.onerror = rej;
           reader.readAsDataURL(file);
         });
@@ -825,21 +824,21 @@
       renderAttachments();
     }
 
-    document.getElementById('plusPicBtn').onclick = () => { plusMenu.classList.remove('show'); picInput.click(); };
-    document.getElementById('plusVideoBtn').onclick = () => { plusMenu.classList.remove('show'); videoInput.click(); };
-    document.getElementById('plusAudioBtn').onclick = () => { plusMenu.classList.remove('show'); audioInput.click(); };
-    document.getElementById('plusDocBtn').onclick = () => { plusMenu.classList.remove('show'); docInput.click(); };
-    document.getElementById('plusCameraBtn').onclick = () => { plusMenu.classList.remove('show'); cameraInput.click(); };
+    document.getElementById('plusPicBtn').onclick = function() { plusMenu.classList.remove('show'); picInput.click(); };
+    document.getElementById('plusVideoBtn').onclick = function() { plusMenu.classList.remove('show'); videoInput.click(); };
+    document.getElementById('plusAudioBtn').onclick = function() { plusMenu.classList.remove('show'); audioInput.click(); };
+    document.getElementById('plusDocBtn').onclick = function() { plusMenu.classList.remove('show'); docInput.click(); };
+    document.getElementById('plusCameraBtn').onclick = function() { plusMenu.classList.remove('show'); cameraInput.click(); };
 
     [picInput, videoInput, audioInput, docInput, cameraInput].forEach(inp => {
-      inp.onchange = async () => {
-        if (inp.files?.length) await handleFileList(inp.files);
+      inp.onchange = async function() {
+        if (inp.files && inp.files.length) await handleFileList(inp.files);
         inp.value = '';
       };
     });
 
     const recAudioBtn = document.getElementById('plusRecAudioBtn');
-    recAudioBtn.onclick = async () => {
+    recAudioBtn.onclick = async function() {
       plusMenu.classList.remove('show');
       if (mediaRecorder && mediaRecorder.state === 'recording') {
         mediaRecorder.stop();
@@ -849,18 +848,18 @@
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         recordedChunks = [];
         mediaRecorder = new MediaRecorder(stream);
-        mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) recordedChunks.push(e.data); };
-        mediaRecorder.onstop = async () => {
+        mediaRecorder.ondataavailable = function(e) { if (e.data.size > 0) recordedChunks.push(e.data); };
+        mediaRecorder.onstop = async function() {
           stream.getTracks().forEach(t => t.stop());
           const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
           const base64 = await new Promise((res, rej) => {
             const reader = new FileReader();
-            reader.onload = () => res(reader.result.split(',')[1]);
+            reader.onload = function() { res(reader.result.split(',')[1]); };
             reader.onerror = rej;
             reader.readAsDataURL(blob);
           });
           pendingAttachments.push({
-            name: `voice-clip-${Date.now()}.webm`,
+            name: 'voice-clip-' + Date.now() + '.webm',
             mimeType: blob.type || 'audio/webm',
             data: base64
           });
@@ -870,25 +869,22 @@
         mediaRecorder.start();
         recAudioBtn.textContent = '⏹️ Stop Recording...';
         alert('Recording audio... Click Plus (+) -> Stop Recording when finished.');
-      } catch {
+      } catch (err) {
         alert('Microphone access denied or not supported.');
       }
     };
 
-    document.getElementById('plusNoteBtn').onclick = () => {
+    document.getElementById('plusNoteBtn').onclick = function() {
       plusMenu.classList.remove('show');
       if (!state.notes.length) {
         alert('No saved notes yet. Add a note in the Notes tab first.');
         return;
       }
-      const listText = state.notes.map((n, i) => `${i + 1}. ${n.text}`).join('
-');
-      const pick = prompt(`Enter note number to insert:
-${listText}`);
+      const listText = state.notes.map((n, i) => (i + 1) + '. ' + n.text).join('\n');
+      const pick = prompt('Enter note number to insert:\n' + listText);
       const idx = parseInt(pick, 10) - 1;
       if (!Number.isNaN(idx) && state.notes[idx]) {
-        promptInput.value = (promptInput.value ? promptInput.value + '
-' : '') + state.notes[idx].text;
+        promptInput.value = (promptInput.value ? promptInput.value + '\n' : '') + state.notes[idx].text;
       }
     };
 
@@ -897,39 +893,97 @@ ${listText}`);
       pendingAttachments.forEach((a, i) => {
         const pill = document.createElement('div');
         pill.className = 'attach-pill';
-        pill.innerHTML = `<span>📎 ${a.name}</span>`;
+        pill.innerHTML = '<span>📎 ' + a.name + '</span>';
         const rm = document.createElement('button');
         rm.className = 'icon-btn';
         rm.textContent = '✕';
-        rm.onclick = () => { pendingAttachments.splice(i, 1); renderAttachments(); };
+        rm.onclick = function() { pendingAttachments.splice(i, 1); renderAttachments(); };
         pill.appendChild(rm);
         attachmentBar.appendChild(pill);
       });
     }
 
-    micBtn.onclick = () => {
+    // Improved Voice Input Mic with clear feedback & fallback
+    function setMicListening(isListening) {
+      micBtn.classList.toggle('listening', isListening);
+      micBtn.textContent = isListening ? '⏹️' : '🎤';
+      micBtn.title = isListening ? 'Stop Voice Input' : 'Voice Input';
+    }
+
+    micBtn.onclick = function() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) { alert('Voice speech recognition is not supported in this browser.'); return; }
-      const rec = new SR();
-      rec.onresult = (e) => {
-        const spoken = e.results[0][0].transcript;
-        promptInput.value = (promptInput.value ? promptInput.value + ' ' : '') + spoken;
-      };
-      rec.start();
+      if (!SR) {
+        alert('Voice speech recognition is not supported in this browser. Try Chrome/Edge on HTTPS or localhost, or use Plus (+) -> Record Audio Clip.');
+        return;
+      }
+
+      if (activeSpeechRec) {
+        try { activeSpeechRec.stop(); } catch (err) {}
+        activeSpeechRec = null;
+        setMicListening(false);
+        return;
+      }
+
+      try {
+        const rec = new SR();
+        activeSpeechRec = rec;
+        rec.continuous = false;
+        rec.interimResults = true;
+        rec.maxAlternatives = 1;
+        rec.lang = navigator.language || 'en-IN';
+
+        const baseText = promptInput.value.trim();
+
+        rec.onstart = function() {
+          setMicListening(true);
+        };
+
+        rec.onresult = function(e) {
+          let transcript = '';
+          for (let i = 0; i < e.results.length; i++) {
+            transcript += e.results[i][0].transcript;
+          }
+          const clean = transcript.trim();
+          if (clean) {
+            promptInput.value = (baseText ? baseText + ' ' : '') + clean;
+          }
+        };
+
+        rec.onerror = function(e) {
+          activeSpeechRec = null;
+          setMicListening(false);
+          if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+            alert('Microphone permission blocked. Please allow mic permission in browser settings.');
+          } else if (e.error === 'no-speech') {
+            alert('No speech detected. Please speak again.');
+          } else if (e.error === 'network') {
+            alert('Speech recognition network error. Check your internet connection.');
+          } else {
+            alert('Voice input issue: ' + e.error);
+          }
+        };
+
+        rec.onend = function() {
+          activeSpeechRec = null;
+          setMicListening(false);
+        };
+
+        rec.start();
+      } catch (err) {
+        activeSpeechRec = null;
+        setMicListening(false);
+        alert('Could not start microphone: ' + err.message);
+      }
     };
 
-    // AI Provider Call (Gemini + Future Ollama)
+    // AI Provider Call (Gemini + Backend/Ollama with Web Search)
     async function callAI(chat) {
-      const activeNotes = state.notes.filter(n => n.useInChat).map(n => `- ${n.text}`).join('
-');
+      const activeNotes = state.notes.filter(n => n.useInChat).map(n => '- ' + n.text).join('\n');
       const systemText = [
         state.rules,
-        `Active mode preset: ${state.preset}.`,
-        activeNotes ? `User Notes context:
-${activeNotes}` : ''
-      ].filter(Boolean).join('
-
-');
+        'Active mode preset: ' + state.preset + '.',
+        activeNotes ? 'User Notes context:\n' + activeNotes : ''
+      ].filter(Boolean).join('\n\n');
 
       abortController = new AbortController();
       sendBtn.classList.add('hidden');
@@ -937,7 +991,7 @@ ${activeNotes}` : ''
 
       try {
         if (state.provider === 'ollama') {
-          const base = (state.ollamaUrl || 'http://localhost:11434').replace(/\/+$/, '');
+          const base = (state.ollamaUrl || 'http://localhost:3000').replace(/\/+$/, '');
           const messages = [
             { role: 'system', content: systemText },
             ...chat.messages.slice(-12).map(m => ({
@@ -945,15 +999,25 @@ ${activeNotes}` : ''
               content: m.text
             }))
           ];
-          const res = await fetch(`${base}/api/chat`, {
+          const latestQuery = (chat.messages.slice().reverse().find(m => m.role === 'user') || {}).text || '';
+          const res = await fetch(base + '/api/chat', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ model: state.ollamaModel || 'llama3.2:3b', messages, stream: false }),
+            body: JSON.stringify({
+              model: state.ollamaModel || 'llama3.2:3b',
+              messages: messages,
+              webSearch: Boolean(state.webSearch),
+              query: latestQuery,
+              stream: false
+            }),
             signal: abortController.signal
           });
           const data = await res.json();
-          if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-          return { text: data.message?.content || 'No response from Ollama.', sources: [] };
+          if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+          return {
+            text: (data.message && data.message.content) ? data.message.content : 'No response from Ollama backend.',
+            sources: Array.isArray(data.sources) ? data.sources : []
+          };
         }
 
         if (!state.apiKey) {
@@ -968,18 +1032,18 @@ ${activeNotes}` : ''
             });
           }
           parts.push({ text: m.text || 'Analyze the attached media.' });
-          return { role: m.role === 'user' ? 'user' : 'model', parts };
+          return { role: m.role === 'user' ? 'user' : 'model', parts: parts };
         });
 
         const body = {
           systemInstruction: { parts: [{ text: systemText }] },
-          contents
+          contents: contents
         };
         if (state.webSearch) {
           body.tools = [{ google_search: {} }];
         }
 
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(state.model)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+        const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(state.model) + ':generateContent?key=' + encodeURIComponent(state.apiKey);
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -987,16 +1051,17 @@ ${activeNotes}` : ''
           signal: abortController.signal
         });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
+        if (!res.ok) throw new Error((data.error && data.error.message) ? data.error.message : ('HTTP ' + res.status));
 
-        const cand = data.candidates?.[0];
-        const text = (cand?.content?.parts || []).map(p => p.text || '').join('').trim() || 'No response text returned.';
-        const chunks = cand?.groundingMetadata?.groundingChunks || [];
+        const cand = data.candidates && data.candidates[0];
+        const parts = (cand && cand.content && cand.content.parts) ? cand.content.parts : [];
+        const text = parts.map(p => p.text || '').join('').trim() || 'No response text returned.';
+        const chunks = (cand && cand.groundingMetadata && cand.groundingMetadata.groundingChunks) ? cand.groundingMetadata.groundingChunks : [];
         const sources = chunks.map(c => c.web).filter(w => w && w.uri).slice(0, 5);
-        return { text, sources };
+        return { text: text, sources: sources };
       } catch (err) {
         if (err.name === 'AbortError') return { text: 'Generation stopped.' };
-        return { text: `Error: ${err.message}` };
+        return { text: 'Error: ' + err.message };
       } finally {
         abortController = null;
         sendBtn.classList.remove('hidden');
@@ -1004,7 +1069,7 @@ ${activeNotes}` : ''
       }
     }
 
-    stopBtn.onclick = () => { if (abortController) abortController.abort(); };
+    stopBtn.onclick = function() { if (abortController) abortController.abort(); };
 
     async function sendMessage() {
       const text = promptInput.value.trim();
@@ -1017,8 +1082,8 @@ ${activeNotes}` : ''
 
       chat.messages.push({
         role: 'user',
-        text: text || `[Attached ${pendingAttachments.length} file(s)]`,
-        attachments: [...pendingAttachments]
+        text: text || ('[Attached ' + pendingAttachments.length + ' file(s)]'),
+        attachments: pendingAttachments.slice()
       });
 
       promptInput.value = '';
@@ -1048,11 +1113,11 @@ ${activeNotes}` : ''
     }
 
     sendBtn.onclick = sendMessage;
-    promptInput.addEventListener('keydown', e => {
+    promptInput.addEventListener('keydown', function(e) {
       if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
     });
 
-    document.getElementById('newChatBtn').onclick = () => {
+    document.getElementById('newChatBtn').onclick = function() {
       const c = { id: 'c_' + Date.now(), title: 'New Chat', pinned: false, messages: [] };
       state.chats.unshift(c);
       state.activeChatId = c.id;
@@ -1063,7 +1128,7 @@ ${activeNotes}` : ''
 
     document.getElementById('chatSearch').oninput = renderChats;
 
-    document.getElementById('addNoteBtn').onclick = () => {
+    document.getElementById('addNoteBtn').onclick = function() {
       const inp = document.getElementById('noteInput');
       const val = inp.value.trim();
       if (!val) return;
@@ -1073,14 +1138,14 @@ ${activeNotes}` : ''
       renderNotes();
     };
 
-    searchToggleChip.onclick = () => {
+    searchToggleChip.onclick = function() {
       state.webSearch = !state.webSearch;
       saveState();
       applyHeaderAndTheme();
     };
 
     document.querySelectorAll('.chip[data-preset]:not(#searchToggleChip)').forEach(ch => {
-      ch.onclick = () => {
+      ch.onclick = function() {
         state.preset = ch.dataset.preset;
         saveState();
         applyHeaderAndTheme();
@@ -1088,7 +1153,7 @@ ${activeNotes}` : ''
     });
 
     document.querySelectorAll('.nav-tab').forEach(tab => {
-      tab.onclick = () => {
+      tab.onclick = function() {
         document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
         tab.classList.add('active');
         const target = tab.dataset.tab;
@@ -1098,33 +1163,33 @@ ${activeNotes}` : ''
       };
     });
 
-    menuBtn.onclick = () => drawer.classList.toggle('open');
-    themeBtn.onclick = () => {
+    menuBtn.onclick = function() { drawer.classList.toggle('open'); };
+    themeBtn.onclick = function() {
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
       saveState();
       applyHeaderAndTheme();
     };
 
-    settingsBtn.onclick = () => {
+    settingsBtn.onclick = function() {
       document.getElementById('greetingInput').value = state.greeting;
       document.getElementById('iconInput').value = state.icon;
       providerSelect.value = state.provider || 'gemini';
       document.getElementById('apiKeyInput').value = state.apiKey;
       document.getElementById('modelSelect').value = state.model;
-      document.getElementById('ollamaUrlInput').value = state.ollamaUrl || 'http://localhost:11434';
+      document.getElementById('ollamaUrlInput').value = state.ollamaUrl || 'http://localhost:3000';
       document.getElementById('ollamaModelInput').value = state.ollamaModel || 'llama3.2:3b';
       document.getElementById('rulesInput').value = state.rules;
       toggleProviderFields();
       settingsModal.classList.add('show');
     };
-    closeSettingsBtn.onclick = () => settingsModal.classList.remove('show');
-    saveSettingsBtn.onclick = () => {
+    closeSettingsBtn.onclick = function() { settingsModal.classList.remove('show'); };
+    saveSettingsBtn.onclick = function() {
       state.greeting = document.getElementById('greetingInput').value.trim() || 'hello Reddy sai';
       state.icon = document.getElementById('iconInput').value.trim() || '🐱';
       state.provider = providerSelect.value;
       state.apiKey = document.getElementById('apiKeyInput').value.trim();
       state.model = document.getElementById('modelSelect').value;
-      state.ollamaUrl = document.getElementById('ollamaUrlInput').value.trim() || 'http://localhost:11434';
+      state.ollamaUrl = document.getElementById('ollamaUrlInput').value.trim() || 'http://localhost:3000';
       state.ollamaModel = document.getElementById('ollamaModelInput').value.trim() || 'llama3.2:3b';
       state.rules = document.getElementById('rulesInput').value.trim();
       saveState();
@@ -1132,7 +1197,7 @@ ${activeNotes}` : ''
       settingsModal.classList.remove('show');
     };
 
-    document.getElementById('exportBtn').onclick = () => {
+    document.getElementById('exportBtn').onclick = function() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -1143,18 +1208,18 @@ ${activeNotes}` : ''
     };
 
     const importFile = document.getElementById('importFile');
-    document.getElementById('importBtn').onclick = () => importFile.click();
-    importFile.onchange = () => {
+    document.getElementById('importBtn').onclick = function() { importFile.click(); };
+    importFile.onchange = function() {
       const f = importFile.files[0];
       if (!f) return;
       const r = new FileReader();
-      r.onload = () => {
+      r.onload = function() {
         try {
-          state = { ...structuredClone(defaultState), ...JSON.parse(r.result) };
+          state = Object.assign(JSON.parse(JSON.stringify(defaultState)), JSON.parse(r.result));
           saveState();
           renderAll();
           alert('Backup restored!');
-        } catch { alert('Invalid JSON file.'); }
+        } catch (err) { alert('Invalid JSON file.'); }
       };
       r.readAsText(f);
     };
