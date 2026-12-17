@@ -1,1166 +1,1525 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kitty AI Assistant</title>
-  <meta name="theme-color" content="#131a26" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Kitty" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23131a26'/%3E%3Cpolygon points='26,56 36,18 60,42' fill='%2338bdf8'/%3E%3Cpolygon points='102,56 92,18 68,42' fill='%2338bdf8'/%3E%3Cpolygon points='33,50 40,26 54,42' fill='%23f472b6'/%3E%3Cpolygon points='95,50 88,26 74,42' fill='%23f472b6'/%3E%3Ccircle cx='64' cy='72' r='40' fill='%23eef3fb'/%3E%3Ccircle cx='49' cy='66' r='6' fill='%230b0f17'/%3E%3Ccircle cx='79' cy='66' r='6' fill='%230b0f17'/%3E%3Ccircle cx='51' cy='64' r='2' fill='%23ffffff'/%3E%3Ccircle cx='81' cy='64' r='2' fill='%23ffffff'/%3E%3Cpolygon points='64,76 58,82 70,82' fill='%23f472b6'/%3E%3Cpath d='M52,88 Q64,96 76,88' stroke='%230b0f17' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3Cline x1='16' y1='72' x2='38' y2='75' stroke='%2394a3b8' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='16' y1='83' x2='38' y2='82' stroke='%2394a3b8' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='112' y1='72' x2='90' y2='75' stroke='%2394a3b8' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='112' y1='83' x2='90' y2='82' stroke='%2394a3b8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23131a26'/%3E%3Cpolygon points='26,56 36,18 60,42' fill='%2338bdf8'/%3E%3Cpolygon points='102,56 92,18 68,42' fill='%2338bdf8'/%3E%3Cpolygon points='33,50 40,26 54,42' fill='%23f472b6'/%3E%3Cpolygon points='95,50 88,26 74,42' fill='%23f472b6'/%3E%3Ccircle cx='64' cy='72' r='40' fill='%23eef3fb'/%3E%3Ccircle cx='49' cy='66' r='6' fill='%230b0f17'/%3E%3Ccircle cx='79' cy='66' r='6' fill='%230b0f17'/%3E%3Ccircle cx='51' cy='64' r='2' fill='%23ffffff'/%3E%3Ccircle cx='81' cy='64' r='2' fill='%23ffffff'/%3E%3Cpolygon points='64,76 58,82 70,82' fill='%23f472b6'/%3E%3Cpath d='M52,88 Q64,96 76,88' stroke='%230b0f17' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3Cline x1='16' y1='72' x2='38' y2='75' stroke='%2394a3b8' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='16' y1='83' x2='38' y2='82' stroke='%2394a3b8' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='112' y1='72' x2='90' y2='75' stroke='%2394a3b8' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='112' y1='83' x2='90' y2='82' stroke='%2394a3b8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kitty AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
     :root {
-      --bg: #0b0f17;
-      --panel: #131a26;
-      --panel-2: #1a2436;
-      --text: #eef3fb;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #22c55e;
+      --bg: #0f1117;
+      --surface: #171a24;
+      --surface-2: #1f2433;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #2b3144;
+      --accent: #7c5cff;
+      --accent-hover: #6a48f5;
+      --accent-soft: rgba(124, 92, 255, 0.16);
+      --user-bubble: #252b3d;
       --danger: #ef4444;
-      --border: #263248;
+      --success: #10b981;
     }
-    body.light {
-      --bg: #f4f7fb;
-      --panel: #ffffff;
-      --panel-2: #eef2f7;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #0284c7;
-      --accent-2: #16a34a;
+
+    [data-theme="light"] {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef1f7;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #dde2ee;
+      --accent: #5b3df5;
+      --accent-hover: #4b2ee0;
+      --accent-soft: rgba(91, 61, 245, 0.12);
+      --user-bubble: #e8ecff;
       --danger: #dc2626;
-      --border: #cbd5e1;
+      --success: #059669;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    html, body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      padding-bottom: 72px;
-    }
-    header {
-      background: var(--panel);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
-    .brand {
-      font-weight: 700;
-      font-size: 1.1rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .kitty-avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-2);
-    }
-    .header-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    button, input, select {
-      font-family: inherit;
-      color: var(--text);
-    }
-    .btn {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      padding: 7px 11px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.88rem;
-    }
-    .btn:hover { border-color: var(--accent); }
-    .btn.primary {
-      background: var(--accent);
-      color: #061018;
-      border-color: var(--accent);
-      font-weight: 600;
-    }
-    .btn.active {
-      background: var(--accent-2);
-      color: #06180d;
-      border-color: var(--accent-2);
-      font-weight: 600;
-    }
-    .mic-icon-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .mic-icon-btn:hover { border-color: var(--accent); }
-    .mic-icon-btn.active {
-      background: var(--accent-2);
-      color: #06180d;
-      border-color: var(--accent-2);
-      animation: pulse 1.2s infinite;
-    }
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5); }
-      70% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
-    }
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 64px;
-      background: var(--panel);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      z-index: 50;
-    }
-    .nav-btn {
-      background: transparent;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      cursor: pointer;
-      color: var(--muted);
-      font-size: 0.7rem;
-      padding: 4px 2px;
-    }
-    .nav-btn .ico {
-      font-size: 1.15rem;
-      line-height: 1.1;
-    }
-    .nav-btn.active {
-      color: var(--accent);
-      font-weight: 700;
-      background: var(--panel-2);
-    }
-    main {
-      flex: 1;
-      padding: 16px;
-      max-width: 900px;
+      padding: 0;
+      height: 100dvh;
       width: 100%;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      overflow: hidden;
+      background-color: var(--bg);
+      color: var(--text);
     }
-    .view { display: none; flex-direction: column; gap: 14px; flex: 1; }
-    .view.active { display: flex; }
-    .card {
-      background: var(--panel);
+
+    .app-surface {
+      background-color: var(--surface);
+      border-color: var(--border);
+    }
+
+    .app-surface-2 {
+      background-color: var(--surface-2);
+      border-color: var(--border);
+    }
+
+    .app-border {
+      border-color: var(--border);
+    }
+
+    .app-muted {
+      color: var(--muted);
+    }
+
+    .app-accent-bg {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .app-accent-bg:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .app-accent-soft {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .app-user-bubble {
+      background-color: var(--user-bubble);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
     }
-    .chat-box {
-      flex: 1;
-      min-height: 360px;
-      max-height: 64vh;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 14px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      position: relative;
+
+    /* Slide-out drawer */
+    #drawer {
+      width: 320px;
+      max-width: 88vw;
+      transition: transform 0.22s ease, margin-left 0.22s ease;
+      z-index: 30;
     }
-    .welcome-hero {
-      margin: auto;
-      text-align: center;
-      padding: 24px 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
+
+    @media (max-width: 900px) {
+      #drawer {
+        position: fixed;
+        top: 60px;
+        bottom: 0;
+        left: 0;
+        transform: translateX(-100%);
+      }
+      #drawer.open {
+        transform: translateX(0);
+      }
     }
-    .welcome-hero h1 {
-      margin: 0;
-      font-size: 1.75rem;
-      font-weight: 700;
-      background: linear-gradient(90deg, #38bdf8, #818cf8, #f472b6);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: -0.02em;
+
+    @media (min-width: 901px) {
+      #drawer.collapsed {
+        margin-left: -320px;
+      }
     }
-    .msg {
-      max-width: 84%;
-      padding: 10px 13px;
-      border-radius: 12px;
-      line-height: 1.45;
+
+    /* Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 999px;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .msg-content {
       white-space: pre-wrap;
       word-break: break-word;
     }
-    .msg.user {
-      align-self: flex-end;
-      background: var(--accent);
-      color: #061018;
-      font-weight: 500;
-    }
-    .msg.bot {
-      align-self: flex-start;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-    }
-    .composer {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-    .composer input[type="text"] {
-      flex: 1;
-      padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      font-size: 0.96rem;
-    }
-    .row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-    .list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .item {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      border-radius: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .muted { color: var(--muted); font-size: 0.88rem; }
-    .calc-display {
-      width: 100%;
-      padding: 12px;
-      font-size: 1.3rem;
-      text-align: right;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      margin-bottom: 10px;
-    }
-    .calc-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-    .calc-grid button {
-      padding: 12px;
-      font-size: 1rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      cursor: pointer;
-    }
-    .alarm-banner {
-      display: none;
-      background: #2a1014;
-      border: 1px solid var(--danger);
-      color: #fecaca;
-      padding: 12px 14px;
-      border-radius: 10px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .alarm-banner.show { display: flex; }
-    .cal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      gap: 8px;
-    }
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-      text-align: center;
-    }
-    .cal-day-name {
-      font-size: 0.8rem;
-      color: var(--muted);
-      font-weight: 600;
-      padding: 4px 0;
-    }
-    .cal-cell {
-      padding: 9px 4px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      cursor: pointer;
-      font-size: 0.9rem;
-      position: relative;
-    }
-    .cal-cell.empty {
-      background: transparent;
-      border-color: transparent;
-      cursor: default;
-    }
-    .cal-cell.today {
-      border-color: var(--accent-2);
-      font-weight: 700;
-    }
-    .cal-cell.selected {
-      background: var(--accent);
-      color: #061018;
-      border-color: var(--accent);
-      font-weight: 700;
-    }
-    .cal-cell.has-event::after {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent-2);
-      position: absolute;
-      bottom: 3px;
-      left: 50%;
-      transform: translateX(-50%);
-    }
-    .cal-cell.selected.has-event::after {
-      background: #061018;
-    }
   </style>
 </head>
-<body>
-  <header>
-    <div class="brand">
-      <span class="kitty-avatar" aria-hidden="true">
-        <svg viewBox="0 0 128 128" width="30" height="30">
-          <polygon points="22,58 34,14 60,42" fill="#38bdf8"/>
-          <polygon points="106,58 94,14 68,42" fill="#38bdf8"/>
-          <polygon points="30,52 38,24 53,42" fill="#f472b6"/>
-          <polygon points="98,52 90,24 75,42" fill="#f472b6"/>
-          <circle cx="64" cy="74" r="42" fill="#eef3fb"/>
-          <circle cx="48" cy="68" r="6.5" fill="#0b0f17"/>
-          <circle cx="80" cy="68" r="6.5" fill="#0b0f17"/>
-          <circle cx="50" cy="66" r="2.2" fill="#ffffff"/>
-          <circle cx="82" cy="66" r="2.2" fill="#ffffff"/>
-          <polygon points="64,78 57,85 71,85" fill="#f472b6"/>
-          <path d="M51,91 Q64,100 77,91" stroke="#0b0f17" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-          <line x1="12" y1="74" x2="36" y2="77" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
-          <line x1="12" y1="86" x2="36" y2="85" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
-          <line x1="116" y1="74" x2="92" y2="77" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
-          <line x1="116" y1="86" x2="92" y2="85" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </span>
-      <span class="dot" id="statusDot"></span>
-      <span>Kitty</span>
-      <span class="muted" id="modeBadge">Local Smart</span>
+<body class="flex flex-col h-[100dvh] w-full overflow-hidden">
+
+  <!-- Top Header -->
+  <header class="h-[60px] shrink-0 px-3 sm:px-4 app-surface border-b flex items-center justify-between gap-2 z-40">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <button id="menuBtn" type="button" title="Toggle Menu" class="w-9 h-9 rounded-xl app-surface-2 border flex items-center justify-center text-base hover:opacity-90 active:scale-95 transition">
+        ☰
+      </button>
+      <div id="kittyAvatar" class="w-9 h-9 rounded-xl app-accent-soft border flex items-center justify-center text-lg shrink-0 select-none">
+        🐱
+      </div>
+      <div class="min-w-0 leading-tight">
+        <div class="font-bold text-sm sm:text-base truncate">Kitty AI</div>
+        <div id="greetingSubtitle" class="text-[11px] app-muted truncate">hello Reddy sai</div>
+      </div>
     </div>
-    <div class="header-actions">
-      <button class="btn" id="installBtn" style="display:none;" onclick="installPWA()">Install App</button>
-      <button class="btn" id="muteBtn" onclick="toggleMute()">Voice On</button>
-      <button class="btn" onclick="toggleTheme()">Theme</button>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="themeBtn" type="button" title="Toggle Dark/Light Mode" class="w-9 h-9 rounded-xl app-surface-2 border flex items-center justify-center text-sm hover:opacity-90 active:scale-95 transition">
+        🌙
+      </button>
+      <button id="settingsBtn" type="button" title="Settings" class="px-3 h-9 rounded-xl app-surface-2 border flex items-center gap-1.5 text-xs sm:text-sm font-medium hover:opacity-90 active:scale-95 transition">
+        <span>⚙️</span>
+        <span class="hidden sm:inline">Settings</span>
+      </button>
     </div>
   </header>
 
-  <main>
-    <div class="alarm-banner" id="alarmBanner">
-      <div>
-        <strong>Reminder Alert:</strong>
-        <span id="alarmText">Time up!</span>
-      </div>
-      <button class="btn primary" onclick="stopAlarm()">Stop Sound</button>
+  <!-- Alarm Trigger Banner -->
+  <div id="alarmBanner" class="hidden shrink-0 px-4 py-2.5 bg-amber-500 text-slate-950 font-semibold text-sm flex items-center justify-between gap-3 z-50 shadow-md">
+    <div class="flex items-center gap-2 min-w-0">
+      <span>⏰</span>
+      <span id="alarmBannerText" class="truncate">Alarm triggered!</span>
     </div>
-
-    <section class="view active" id="view-chat">
-      <div class="chat-box" id="chatBox">
-        <div class="welcome-hero" id="welcomeHero">
-          <svg viewBox="0 0 128 128" width="68" height="68" aria-hidden="true">
-            <polygon points="22,58 34,14 60,42" fill="#38bdf8"/>
-            <polygon points="106,58 94,14 68,42" fill="#38bdf8"/>
-            <polygon points="30,52 38,24 53,42" fill="#f472b6"/>
-            <polygon points="98,52 90,24 75,42" fill="#f472b6"/>
-            <circle cx="64" cy="74" r="42" fill="#eef3fb"/>
-            <circle cx="48" cy="68" r="6.5" fill="#0b0f17"/>
-            <circle cx="80" cy="68" r="6.5" fill="#0b0f17"/>
-            <circle cx="50" cy="66" r="2.2" fill="#ffffff"/>
-            <circle cx="82" cy="66" r="2.2" fill="#ffffff"/>
-            <polygon points="64,78 57,85 71,85" fill="#f472b6"/>
-            <path d="M51,91 Q64,100 77,91" stroke="#0b0f17" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-            <line x1="12" y1="74" x2="36" y2="77" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
-            <line x1="12" y1="86" x2="36" y2="85" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
-            <line x1="116" y1="74" x2="92" y2="77" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
-            <line x1="116" y1="86" x2="92" y2="85" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
-          </svg>
-          <h1>Hello Reddy Sai</h1>
-        </div>
-      </div>
-      <div class="composer">
-        <input type="text" id="chatInput" placeholder="Matladandi / Type cheyandi..." onkeydown="if(event.key==='Enter') sendMessage()" />
-        <button class="mic-icon-btn" id="micBtn" type="button" title="Voice input" aria-label="Voice input" onclick="toggleMic()">🎤</button>
-        <button class="btn primary" type="button" onclick="sendMessage()">Send</button>
-      </div>
-    </section>
-
-    <section class="view" id="view-reminders">
-      <div class="card">
-        <h3>Set Reminder (Alarm / Custom Music)</h3>
-        <div class="row">
-          <input type="text" id="remTitle" placeholder="Reminder peru (e.g. Medicine)" style="flex:1; min-width:180px; padding:8px; border-radius:8px; border:1px solid var(--border); background:var(--panel-2);" />
-          <input type="datetime-local" id="remTime" style="padding:8px; border-radius:8px; border:1px solid var(--border); background:var(--panel-2);" />
-          <button class="btn primary" onclick="addReminderUI()">Add</button>
-        </div>
-        <div class="row">
-          <label class="muted">Custom Audio (.mp3/.wav): <input type="file" id="customAudioInput" accept="audio/*" onchange="handleAudioFile(event)" /></label>
-          <span class="muted" id="audioStatus">Default tone</span>
-        </div>
-        <div class="list" id="reminderList"></div>
-      </div>
-    </section>
-
-    <section class="view" id="view-calendar">
-      <div class="card">
-        <div class="cal-header">
-          <button class="btn" onclick="changeCalMonth(-1)">◀ Prev</button>
-          <strong id="calMonthLabel">Month Year</strong>
-          <button class="btn" onclick="changeCalMonth(1)">Next ▶</button>
-        </div>
-        <div class="cal-grid" id="calGrid"></div>
-        <div class="row" style="margin-top:14px;">
-          <span class="muted" id="selectedDateLabel">Selected Date:</span>
-        </div>
-        <div class="row">
-          <input type="text" id="calEventInput" placeholder="Ee date ki event / note add cheyandi..." style="flex:1; min-width:200px; padding:8px; border-radius:8px; border:1px solid var(--border); background:var(--panel-2);" onkeydown="if(event.key==='Enter') addCalEventUI()" />
-          <button class="btn primary" onclick="addCalEventUI()">Save Event</button>
-        </div>
-        <div class="list" id="calEventList"></div>
-      </div>
-    </section>
-
-    <section class="view" id="view-memory">
-      <div class="card">
-        <h3>Gurthu Pettuko Memory Vault</h3>
-        <p class="muted">Chat lo "Gurthu pettuko..." ani cheppina automatic ga ikkada save avuthundi.</p>
-        <div class="row">
-          <input type="text" id="memInput" placeholder="Kotha memory add cheyandi..." style="flex:1; min-width:200px; padding:8px; border-radius:8px; border:1px solid var(--border); background:var(--panel-2);" />
-          <button class="btn primary" onclick="addMemoryUI()">Save</button>
-        </div>
-        <div class="list" id="memoryList"></div>
-      </div>
-    </section>
-
-    <section class="view" id="view-tools">
-      <div class="card">
-        <h3>Calculator</h3>
-        <input type="text" class="calc-display" id="calcDisplay" value="0" readonly />
-        <div class="calc-grid">
-          <button onclick="calcPress('C')">C</button>
-          <button onclick="calcPress('(')">(</button>
-          <button onclick="calcPress(')')">)</button>
-          <button onclick="calcPress('/')">÷</button>
-          <button onclick="calcPress('7')">7</button>
-          <button onclick="calcPress('8')">8</button>
-          <button onclick="calcPress('9')">9</button>
-          <button onclick="calcPress('*')">×</button>
-          <button onclick="calcPress('4')">4</button>
-          <button onclick="calcPress('5')">5</button>
-          <button onclick="calcPress('6')">6</button>
-          <button onclick="calcPress('-')">−</button>
-          <button onclick="calcPress('1')">1</button>
-          <button onclick="calcPress('2')">2</button>
-          <button onclick="calcPress('3')">3</button>
-          <button onclick="calcPress('+')">+</button>
-          <button onclick="calcPress('0')">0</button>
-          <button onclick="calcPress('.')">.</button>
-          <button onclick="calcBack()">⌫</button>
-          <button onclick="calcSolve()">=</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="view" id="view-settings">
-      <div class="card">
-        <h3>AI Brain & Privacy Settings</h3>
-        <p class="muted">Default ga local ga work avuthundi. Kavali anukunte Gemini API or Ollama connect chesukovachu.</p>
-        <div class="row">
-          <label class="muted">Brain Mode:</label>
-          <select id="brainMode" onchange="saveSettings()" style="padding:8px; border-radius:8px; border:1px solid var(--border); background:var(--panel-2);">
-            <option value="local">Local Smart (No Server)</option>
-            <option value="gemini">Gemini API</option>
-            <option value="ollama">Ollama Server</option>
-          </select>
-        </div>
-        <div class="row">
-          <input type="password" id="geminiKey" placeholder="Gemini API Key (Optional)" onchange="saveSettings()" style="flex:1; min-width:220px; padding:8px; border-radius:8px; border:1px solid var(--border); background:var(--panel-2);" />
-        </div>
-        <div class="row">
-          <input type="text" id="ollamaUrl" placeholder="Ollama URL (e.g. http://localhost:11434)" onchange="saveSettings()" style="flex:1; min-width:220px; padding:8px; border-radius:8px; border:1px solid var(--border); background:var(--panel-2);" />
-          <input type="text" id="ollamaModel" placeholder="Model (e.g. llama3.2)" onchange="saveSettings()" style="width:160px; padding:8px; border-radius:8px; border:1px solid var(--border); background:var(--panel-2);" />
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <nav class="bottom-nav" aria-label="Bottom Navigation">
-    <button class="nav-btn active" data-tab="chat" onclick="switchTab('chat')">
-      <span class="ico">💬</span>
-      <span>Chat</span>
+    <button id="dismissAlarmBtn" type="button" class="px-3 py-1 rounded-lg bg-slate-950 text-white text-xs font-semibold shrink-0 hover:bg-slate-800">
+      Stop & Dismiss
     </button>
-    <button class="nav-btn" data-tab="reminders" onclick="switchTab('reminders')">
-      <span class="ico">⏰</span>
-      <span>Alarm</span>
-    </button>
-    <button class="nav-btn" data-tab="calendar" onclick="switchTab('calendar')">
-      <span class="ico">📅</span>
-      <span>Calendar</span>
-    </button>
-    <button class="nav-btn" data-tab="memory" onclick="switchTab('memory')">
-      <span class="ico">🧠</span>
-      <span>Memory</span>
-    </button>
-    <button class="nav-btn" data-tab="tools" onclick="switchTab('tools')">
-      <span class="ico">🧮</span>
-      <span>Calculator</span>
-    </button>
-    <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">
-      <span class="ico">⚙️</span>
-      <span>Settings</span>
-    </button>
-  </nav>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-slate-900 text-white border border-slate-700 text-xs font-medium shadow-lg z-50 pointer-events-none">
+    Done
+  </div>
+
+  <!-- Drawer Backdrop (Mobile) -->
+  <div id="drawerBackdrop" class="hidden fixed inset-0 top-[60px] bg-black/50 z-20 lg:hidden"></div>
+
+  <!-- App Body -->
+  <div class="flex-1 flex min-h-0 relative overflow-hidden">
+
+    <!-- Slide-out Navigation Drawer -->
+    <aside id="drawer" class="shrink-0 app-surface border-r flex flex-col p-3 gap-3 h-full overflow-hidden">
+      <button id="newChatBtn" type="button" class="w-full py-2.5 px-3 rounded-xl app-accent-bg font-semibold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition shrink-0">
+        <span>+</span>
+        <span>New Chat</span>
+      </button>
+
+      <!-- 5 Separated Navigation Tabs -->
+      <div class="grid grid-cols-5 gap-1 p-1 rounded-xl app-surface-2 border shrink-0">
+        <button type="button" data-tab="chats" class="nav-tab py-1.5 rounded-lg text-[11px] font-semibold flex flex-col items-center justify-center gap-0.5 transition">
+          <span>💬</span><span>Chats</span>
+        </button>
+        <button type="button" data-tab="notes" class="nav-tab py-1.5 rounded-lg text-[11px] font-medium flex flex-col items-center justify-center gap-0.5 transition">
+          <span>📝</span><span>Notes</span>
+        </button>
+        <button type="button" data-tab="calc" class="nav-tab py-1.5 rounded-lg text-[11px] font-medium flex flex-col items-center justify-center gap-0.5 transition">
+          <span>🧮</span><span>Calc</span>
+        </button>
+        <button type="button" data-tab="cal" class="nav-tab py-1.5 rounded-lg text-[11px] font-medium flex flex-col items-center justify-center gap-0.5 transition">
+          <span>📅</span><span>Cal</span>
+        </button>
+        <button type="button" data-tab="alarms" class="nav-tab py-1.5 rounded-lg text-[11px] font-medium flex flex-col items-center justify-center gap-0.5 transition">
+          <span>⏰</span><span>Alarms</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: Chats -->
+      <div id="tab-chats" class="tab-panel flex-1 flex flex-col gap-2 min-h-0 overflow-hidden">
+        <input id="chatSearch" type="text" placeholder="Search chats..." class="w-full px-3 py-2 rounded-xl app-surface-2 border text-xs sm:text-sm outline-none focus:ring-2 focus:ring-violet-500/40 shrink-0" />
+        <div id="chatsList" class="flex-1 overflow-y-auto flex flex-col gap-2 pr-0.5"></div>
+      </div>
+
+      <!-- TAB 2: Notes -->
+      <div id="tab-notes" class="tab-panel hidden flex-1 flex-col gap-2.5 min-h-0 overflow-hidden">
+        <div class="flex flex-col gap-2 shrink-0">
+          <textarea id="noteInput" rows="3" placeholder="Write a quick note..." class="w-full px-3 py-2 rounded-xl app-surface-2 border text-xs sm:text-sm outline-none focus:ring-2 focus:ring-violet-500/40 resize-none"></textarea>
+          <button id="addNoteBtn" type="button" class="w-full py-2 rounded-xl app-accent-bg text-xs sm:text-sm font-semibold transition">
+            Save Note
+          </button>
+          <div class="text-[11px] app-muted px-0.5">
+            Toggle "Use in AI Context" to include a note in Gemini API requests.
+          </div>
+        </div>
+        <div id="notesList" class="flex-1 overflow-y-auto flex flex-col gap-2 pr-0.5"></div>
+      </div>
+
+      <!-- TAB 3: Calculator -->
+      <div id="tab-calc" class="tab-panel hidden flex-1 flex-col gap-3 min-h-0 overflow-y-auto pr-0.5">
+        <div class="rounded-2xl app-surface-2 border p-3.5 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold">🧮 Calculator</span>
+            <span class="text-[10px] app-muted">Offline Ready</span>
+          </div>
+          <div class="rounded-xl app-surface border px-3 py-2.5">
+            <div id="calcExpr" class="text-[11px] app-muted text-right min-h-[16px] truncate"></div>
+            <input id="calcDisplay" type="text" readonly value="0" class="w-full bg-transparent text-right font-bold text-2xl outline-none" />
+          </div>
+          <div id="calcGrid" class="grid grid-cols-4 gap-2"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: Calendar -->
+      <div id="tab-cal" class="tab-panel hidden flex-1 flex-col gap-3 min-h-0 overflow-y-auto pr-0.5">
+        <div class="rounded-2xl app-surface-2 border p-3.5 flex flex-col gap-3">
+          <div class="text-xs font-bold">📅 Calendar & Events</div>
+          <input id="calDate" type="date" class="w-full px-3 py-2 rounded-xl app-surface border text-xs sm:text-sm outline-none focus:ring-2 focus:ring-violet-500/40" />
+          <div class="flex gap-1.5">
+            <input id="calEventInput" type="text" placeholder="Add event..." class="flex-1 min-w-0 px-3 py-2 rounded-xl app-surface border text-xs sm:text-sm outline-none focus:ring-2 focus:ring-violet-500/40" />
+            <button id="addCalEventBtn" type="button" class="px-3.5 py-2 rounded-xl app-accent-bg text-xs font-semibold shrink-0">
+              Add
+            </button>
+          </div>
+          <div id="calEventsList" class="flex flex-col gap-2"></div>
+        </div>
+      </div>
+
+      <!-- TAB 5: Alarms & Reminders -->
+      <div id="tab-alarms" class="tab-panel hidden flex-1 flex-col gap-3 min-h-0 overflow-y-auto pr-0.5">
+        <div class="rounded-2xl app-surface-2 border p-3.5 flex flex-col gap-2.5">
+          <div class="text-xs font-bold">⏰ Reminders & Alarms</div>
+          <input id="remTitle" type="text" placeholder="Alarm label..." class="w-full px-3 py-2 rounded-xl app-surface border text-xs sm:text-sm outline-none focus:ring-2 focus:ring-violet-500/40" />
+          <input id="remTime" type="datetime-local" class="w-full px-3 py-2 rounded-xl app-surface border text-xs sm:text-sm outline-none focus:ring-2 focus:ring-violet-500/40" />
+
+          <div class="flex flex-col gap-1">
+            <label class="text-[11px] app-muted font-medium">Alert Tone</label>
+            <div class="flex gap-1.5">
+              <select id="remTone" class="flex-1 min-w-0 px-2.5 py-2 rounded-xl app-surface border text-xs outline-none">
+                <option value="chime">Soft Chime</option>
+                <option value="pulse">Alert Pulse</option>
+                <option value="bell">Bell Ring</option>
+                <option value="local">Local Song / Audio</option>
+              </select>
+              <button id="testToneBtn" type="button" class="px-3 py-2 rounded-xl app-surface border text-xs font-medium hover:opacity-90">
+                Test
+              </button>
+              <button id="stopToneBtn" type="button" class="hidden px-3 py-2 rounded-xl bg-red-500 text-white text-xs font-semibold hover:bg-red-600">
+                Stop
+              </button>
+            </div>
+          </div>
+
+          <div id="localAudioBox" class="hidden flex-col gap-1.5 p-2.5 rounded-xl app-surface border border-dashed">
+            <label class="text-[11px] font-medium">Upload Local Song (MP3 / Audio)</label>
+            <input id="localAudioInput" type="file" accept="audio/*" class="text-[11px] w-full" />
+            <div id="localAudioName" class="text-[11px] text-emerald-500 truncate"></div>
+          </div>
+
+          <button id="addRemBtn" type="button" class="w-full py-2 rounded-xl app-accent-bg text-xs sm:text-sm font-semibold transition">
+            Set Alarm
+          </button>
+          <div id="remList" class="flex flex-col gap-2 mt-1"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
+
+      <!-- Quick Chips Bar -->
+      <div class="shrink-0 px-3 sm:px-4 py-2 app-surface border-b flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button type="button" data-preset="Chat" class="chip-preset whitespace-nowrap px-3 py-1.5 rounded-full border text-xs font-medium transition">
+          💬 Chat
+        </button>
+        <button type="button" id="webSearchToggle" class="whitespace-nowrap px-3 py-1.5 rounded-full border text-xs font-medium transition">
+          🌐 Web Search: OFF
+        </button>
+        <button type="button" data-preset="Content Studio" class="chip-preset whitespace-nowrap px-3 py-1.5 rounded-full border text-xs font-medium transition">
+          🎬 Content Studio
+        </button>
+        <button type="button" data-preset="Storyteller" class="chip-preset whitespace-nowrap px-3 py-1.5 rounded-full border text-xs font-medium transition">
+          📖 Storyteller
+        </button>
+        <button type="button" data-preset="Code Helper" class="chip-preset whitespace-nowrap px-3 py-1.5 rounded-full border text-xs font-medium transition">
+          💻 Code Helper
+        </button>
+      </div>
+
+      <!-- Chat Stream -->
+      <div id="chatStream" class="flex-1 overflow-y-auto p-4 sm:p-6 flex flex-col gap-4 min-h-0"></div>
+
+      <!-- Pending Attachments Bar -->
+      <div id="attachmentBar" class="hidden shrink-0 px-3 sm:px-4 pt-2 app-surface flex flex-wrap gap-2"></div>
+      <input id="fileInput" type="file" multiple accept="image/*,application/pdf,audio/*,video/*" class="hidden" />
+
+      <!-- Bottom Input Dock -->
+      <div class="shrink-0 p-3 sm:p-4 app-surface border-t">
+        <div class="max-w-4xl mx-auto flex items-end gap-2">
+          <button id="attachBtn" type="button" title="Attach image, PDF, audio, or video" class="w-10 h-10 shrink-0 rounded-xl app-surface-2 border flex items-center justify-center text-base hover:opacity-90 active:scale-95 transition">
+            📎
+          </button>
+
+          <textarea id="promptInput" rows="1" placeholder="Ask anything" class="flex-1 min-w-0 max-h-36 px-3.5 py-2.5 rounded-xl app-surface-2 border text-sm outline-none focus:ring-2 focus:ring-violet-500/40 resize-none leading-snug"></textarea>
+
+          <button id="micBtn" type="button" title="Voice input" class="w-10 h-10 shrink-0 rounded-xl app-surface-2 border flex items-center justify-center text-base hover:opacity-90 active:scale-95 transition">
+            🎤
+          </button>
+
+          <button id="sendBtn" type="button" class="h-10 px-4 shrink-0 rounded-xl app-accent-bg text-sm font-semibold active:scale-95 transition">
+            Send
+          </button>
+          <button id="stopBtn" type="button" class="hidden h-10 px-4 shrink-0 rounded-xl bg-red-500 hover:bg-red-600 text-white text-sm font-semibold active:scale-95 transition">
+            Stop
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-md max-h-[88dvh] overflow-y-auto app-surface border rounded-2xl p-5 flex flex-col gap-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h2 class="font-bold text-base">Settings & API</h2>
+        <button id="closeSettingsBtn" type="button" class="w-8 h-8 rounded-lg app-surface-2 border flex items-center justify-center text-sm">
+          ✕
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="text-xs font-medium app-muted">Greeting</label>
+        <input id="settingGreeting" type="text" class="px-3 py-2 rounded-xl app-surface-2 border text-sm outline-none focus:ring-2 focus:ring-violet-500/40" />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="text-xs font-medium app-muted">Kitty Icon / Emoji</label>
+        <input id="settingIcon" type="text" class="px-3 py-2 rounded-xl app-surface-2 border text-sm outline-none focus:ring-2 focus:ring-violet-500/40" />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="text-xs font-medium app-muted">Gemini API Key</label>
+        <input id="settingApiKey" type="password" placeholder="AIza..." class="px-3 py-2 rounded-xl app-surface-2 border text-sm outline-none focus:ring-2 focus:ring-violet-500/40" />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="text-xs font-medium app-muted">Model</label>
+        <select id="settingModel" class="px-3 py-2 rounded-xl app-surface-2 border text-sm outline-none">
+          <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+          <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+        </select>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="text-xs font-medium app-muted">Personal Rules / System Instructions</label>
+        <textarea id="settingRules" rows="3" class="px-3 py-2 rounded-xl app-surface-2 border text-sm outline-none focus:ring-2 focus:ring-violet-500/40 resize-none"></textarea>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button id="exportBtn" type="button" class="py-2 rounded-xl app-surface-2 border text-xs font-semibold hover:opacity-90">
+          ⬇️ Backup JSON
+        </button>
+        <button id="importBtn" type="button" class="py-2 rounded-xl app-surface-2 border text-xs font-semibold hover:opacity-90">
+          ⬆️ Restore JSON
+        </button>
+        <input id="importFile" type="file" accept="application/json" class="hidden" />
+      </div>
+
+      <button id="saveSettingsBtn" type="button" class="w-full py-2.5 rounded-xl app-accent-bg text-sm font-semibold transition">
+        Save Settings
+      </button>
+    </div>
+  </div>
+
+  <!-- Rename Chat Modal -->
+  <div id="renameModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-xs app-surface border rounded-2xl p-4 flex flex-col gap-3 shadow-2xl">
+      <div class="font-bold text-sm">Rename Chat</div>
+      <input id="renameInput" type="text" class="px-3 py-2 rounded-xl app-surface-2 border text-sm outline-none focus:ring-2 focus:ring-violet-500/40" />
+      <div class="flex justify-end gap-2">
+        <button id="renameCancelBtn" type="button" class="px-3 py-1.5 rounded-lg app-surface-2 border text-xs font-medium">Cancel</button>
+        <button id="renameSaveBtn" type="button" class="px-3 py-1.5 rounded-lg app-accent-bg text-xs font-semibold">Save</button>
+      </div>
+    </div>
+  </div>
 
   <script>
-    (function setupPWA() {
-      try {
-        const iconSvg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'><rect width='128' height='128' rx='28' fill='#131a26'/><polygon points='26,56 36,18 60,42' fill='#38bdf8'/><polygon points='102,56 92,18 68,42' fill='#38bdf8'/><polygon points='33,50 40,26 54,42' fill='#f472b6'/><polygon points='95,50 88,26 74,42' fill='#f472b6'/><circle cx='64' cy='72' r='40' fill='#eef3fb'/><circle cx='49' cy='66' r='6' fill='#0b0f17'/><circle cx='79' cy='66' r='6' fill='#0b0f17'/><circle cx='51' cy='64' r='2' fill='#ffffff'/><circle cx='81' cy='64' r='2' fill='#ffffff'/><polygon points='64,76 58,82 70,82' fill='#f472b6'/><path d='M52,88 Q64,96 76,88' stroke='#0b0f17' stroke-width='3.5' fill='none' stroke-linecap='round'/></svg>";
-        const iconUrl = 'data:image/svg+xml,' + encodeURIComponent(iconSvg);
-        const manifest = {
-          name: 'Kitty AI Assistant',
-          short_name: 'Kitty',
-          start_url: window.location.href,
-          display: 'standalone',
-          background_color: '#0b0f17',
-          theme_color: '#131a26',
-          icons: [{ src: iconUrl, sizes: '192x192', type: 'image/svg+xml' }, { src: iconUrl, sizes: '512x512', type: 'image/svg+xml' }]
-        };
-        const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        const link = document.createElement('link');
-        link.rel = 'manifest';
-        link.href = URL.createObjectURL(mBlob);
-        document.head.appendChild(link);
-      } catch (e) {}
-    })();
+    (function () {
+      'use strict';
 
-    let deferredPrompt = null;
-    window.addEventListener('beforeinstallprompt', function(e) {
-      e.preventDefault();
-      deferredPrompt = e;
-      const btn = document.getElementById('installBtn');
-      if (btn) btn.style.display = 'inline-block';
-    });
+      const STORAGE_KEY = 'kitty_ai_pwa_v2';
 
-    function installPWA() {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      deferredPrompt.userChoice.then(function() {
-        deferredPrompt = null;
-        const btn = document.getElementById('installBtn');
-        if (btn) btn.style.display = 'none';
-      });
-    }
-
-    function pad2(n) { return String(n).padStart(2, '0'); }
-    function toDateKey(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
-
-    const todayObj = new Date();
-    const state = {
-      memories: JSON.parse(localStorage.getItem('kitty_memories') || '[]'),
-      reminders: JSON.parse(localStorage.getItem('kitty_reminders') || '[]'),
-      calEvents: JSON.parse(localStorage.getItem('kitty_cal_events') || '{}'),
-      settings: JSON.parse(localStorage.getItem('kitty_settings') || '{"brain":"local","geminiKey":"","ollamaUrl":"http://localhost:11434","ollamaModel":"llama3.2","theme":"dark","muted":false}'),
-      customAudioData: localStorage.getItem('kitty_custom_audio') || '',
-      customAudioName: localStorage.getItem('kitty_custom_audio_name') || '',
-      calYear: todayObj.getFullYear(),
-      calMonth: todayObj.getMonth(),
-      selectedDate: toDateKey(todayObj),
-      listening: false,
-      recognition: null,
-      audioCtx: null,
-      oscTimer: null,
-      player: null
-    };
-
-    function saveAll() {
-      localStorage.setItem('kitty_memories', JSON.stringify(state.memories));
-      localStorage.setItem('kitty_reminders', JSON.stringify(state.reminders));
-      localStorage.setItem('kitty_cal_events', JSON.stringify(state.calEvents));
-      localStorage.setItem('kitty_settings', JSON.stringify(state.settings));
-    }
-
-    function applyThemeAndHeader() {
-      document.body.classList.toggle('light', state.settings.theme === 'light');
-      document.getElementById('muteBtn').textContent = state.settings.muted ? 'Voice Off' : 'Voice On';
-      const labels = { local: 'Local Smart', gemini: 'Gemini API', ollama: 'Ollama' };
-      document.getElementById('modeBadge').textContent = labels[state.settings.brain] || 'Local Smart';
-      document.getElementById('brainMode').value = state.settings.brain || 'local';
-      document.getElementById('geminiKey').value = state.settings.geminiKey || '';
-      document.getElementById('ollamaUrl').value = state.settings.ollamaUrl || 'http://localhost:11434';
-      document.getElementById('ollamaModel').value = state.settings.ollamaModel || 'llama3.2';
-      if (state.customAudioName) {
-        document.getElementById('audioStatus').textContent = 'Custom: ' + state.customAudioName;
-      }
-    }
-
-    function toggleTheme() {
-      state.settings.theme = state.settings.theme === 'light' ? 'dark' : 'light';
-      saveAll();
-      applyThemeAndHeader();
-    }
-
-    function toggleMute() {
-      state.settings.muted = !state.settings.muted;
-      if (state.settings.muted && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
-      saveAll();
-      applyThemeAndHeader();
-    }
-
-    function saveSettings() {
-      state.settings.brain = document.getElementById('brainMode').value;
-      state.settings.geminiKey = document.getElementById('geminiKey').value.trim();
-      state.settings.ollamaUrl = document.getElementById('ollamaUrl').value.trim() || 'http://localhost:11434';
-      state.settings.ollamaModel = document.getElementById('ollamaModel').value.trim() || 'llama3.2';
-      saveAll();
-      applyThemeAndHeader();
-    }
-
-    function switchTab(tabName) {
-      document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.toggle('active', b.dataset.tab === tabName); });
-      document.querySelectorAll('.view').forEach(function(v) { v.classList.remove('active'); });
-      document.getElementById('view-' + tabName).classList.add('active');
-      if (tabName === 'memory') renderMemories();
-      if (tabName === 'reminders') renderReminders();
-      if (tabName === 'calendar') renderCalendar();
-    }
-
-    function detectLang(text) {
-      if (/[\u0C00-\u0C7F]/.test(text)) return 'te-IN';
-      if (/[\u0900-\u097F]/.test(text)) return 'hi-IN';
-      const lower = text.toLowerCase();
-      if (/\b(naku|cheppu|gurthu|pettuko|ela|undhi|enti|namaskaram|bagunnava)\b/.test(lower)) return 'te-IN';
-      if (/\b(kya|hai|hoon|yaad|rakhna|batao|kaise|namaste)\b/.test(lower)) return 'hi-IN';
-      return 'en-IN';
-    }
-
-    function speak(text, lang) {
-      if (state.settings.muted || !('speechSynthesis' in window)) return;
-      try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = lang || 'en-IN';
-        window.speechSynthesis.speak(utter);
-      } catch (e) {}
-    }
-
-    function addBubble(text, sender, lang) {
-      const hero = document.getElementById('welcomeHero');
-      if (hero) hero.style.display = 'none';
-      const box = document.getElementById('chatBox');
-      const div = document.createElement('div');
-      div.className = 'msg ' + sender;
-      div.textContent = text;
-      box.appendChild(div);
-      box.scrollTop = box.scrollHeight;
-      if (sender === 'bot') speak(text, lang);
-    }
-
-    function handleAudioFile(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function() {
-        state.customAudioData = String(reader.result || '');
-        state.customAudioName = file.name;
-        try {
-          localStorage.setItem('kitty_custom_audio', state.customAudioData);
-          localStorage.setItem('kitty_custom_audio_name', state.customAudioName);
-        } catch (e) {
-          addBubble('Audio file size peddadhi ga undhi; session lo work avuthundi.', 'bot', 'te-IN');
-        }
-        document.getElementById('audioStatus').textContent = 'Custom: ' + file.name;
+      const defaultState = {
+        theme: 'dark',
+        greeting: 'hello Reddy sai',
+        icon: '🐱',
+        apiKey: '',
+        model: 'gemini-2.5-flash',
+        rules: 'You are Kitty, a helpful, concise, and friendly personal AI assistant.',
+        webSearch: false,
+        preset: 'Chat',
+        activeChatId: 'chat_initial',
+        chats: [
+          {
+            id: 'chat_initial',
+            title: 'New Chat',
+            pinned: false,
+            messages: []
+          }
+        ],
+        notes: [],
+        events: {},
+        reminders: [],
+        localAudioName: ''
       };
-      reader.readAsDataURL(file);
-    }
 
-    function playAlarmSound() {
-      stopAlarm();
-      document.getElementById('alarmBanner').classList.add('show');
-      if (state.customAudioData) {
+      function safeLoad() {
         try {
-          state.player = new Audio(state.customAudioData);
-          state.player.loop = true;
-          state.player.play().catch(function() { startBeepFallback(); });
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(defaultState));
+          const parsed = JSON.parse(raw);
+          return Object.assign(JSON.parse(JSON.stringify(defaultState)), parsed);
+        } catch (err) {
+          return JSON.parse(JSON.stringify(defaultState));
+        }
+      }
+
+      function safeSave() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore storage quota or iframe restrictions
+        }
+      }
+
+      let state = safeLoad();
+      let pendingAttachments = [];
+      let abortController = null;
+      let renameTargetId = null;
+      let localAudioUrl = null;
+      let activeAudioEl = null;
+      let activeAudioCtx = null;
+      let activeOsc = null;
+      let isListening = false;
+      let speechRec = null;
+
+      // DOM refs
+      const htmlEl = document.documentElement;
+      const drawer = document.getElementById('drawer');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const menuBtn = document.getElementById('menuBtn');
+      const themeBtn = document.getElementById('themeBtn');
+      const settingsBtn = document.getElementById('settingsBtn');
+      const kittyAvatar = document.getElementById('kittyAvatar');
+      const greetingSubtitle = document.getElementById('greetingSubtitle');
+      const webSearchToggle = document.getElementById('webSearchToggle');
+      const chatStream = document.getElementById('chatStream');
+      const promptInput = document.getElementById('promptInput');
+      const sendBtn = document.getElementById('sendBtn');
+      const stopBtn = document.getElementById('stopBtn');
+      const attachBtn = document.getElementById('attachBtn');
+      const fileInput = document.getElementById('fileInput');
+      const attachmentBar = document.getElementById('attachmentBar');
+      const micBtn = document.getElementById('micBtn');
+      const toastEl = document.getElementById('toast');
+      const alarmBanner = document.getElementById('alarmBanner');
+      const alarmBannerText = document.getElementById('alarmBannerText');
+      const dismissAlarmBtn = document.getElementById('dismissAlarmBtn');
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2400);
+      }
+
+      function getActiveChat() {
+        if (!Array.isArray(state.chats) || state.chats.length === 0) {
+          const fresh = { id: 'chat_' + Date.now(), title: 'New Chat', pinned: false, messages: [] };
+          state.chats = [fresh];
+          state.activeChatId = fresh.id;
+        }
+        let found = state.chats.find(c => c.id === state.activeChatId);
+        if (!found) {
+          found = state.chats[0];
+          state.activeChatId = found.id;
+        }
+        return found;
+      }
+
+      // Theme & Header
+      function applyHeaderAndTheme() {
+        htmlEl.setAttribute('data-theme', state.theme === 'light' ? 'light' : 'dark');
+        themeBtn.textContent = state.theme === 'light' ? '☀️' : '🌙';
+        kittyAvatar.textContent = state.icon || '🐱';
+        greetingSubtitle.textContent = state.greeting || 'hello Reddy sai';
+
+        webSearchToggle.textContent = `🌐 Web Search: ${state.webSearch ? 'ON' : 'OFF'}`;
+        webSearchToggle.className = state.webSearch
+          ? 'whitespace-nowrap px-3 py-1.5 rounded-full border text-xs font-semibold app-accent-soft transition'
+          : 'whitespace-nowrap px-3 py-1.5 rounded-full border text-xs font-medium app-surface-2 transition';
+
+        document.querySelectorAll('.chip-preset').forEach(btn => {
+          const active = btn.dataset.preset === state.preset;
+          btn.className = active
+            ? 'chip-preset whitespace-nowrap px-3 py-1.5 rounded-full border text-xs font-semibold app-accent-soft transition'
+            : 'chip-preset whitespace-nowrap px-3 py-1.5 rounded-full border text-xs font-medium app-surface-2 transition';
+        });
+      }
+
+      // Drawer Toggle
+      function toggleDrawer(forceOpen) {
+        const isMobile = window.innerWidth <= 900;
+        if (isMobile) {
+          const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+          drawer.classList.toggle('open', shouldOpen);
+          drawerBackdrop.classList.toggle('hidden', !shouldOpen);
+        } else {
+          drawer.classList.toggle('collapsed');
+        }
+      }
+
+      function closeMobileDrawer() {
+        if (window.innerWidth <= 900) {
+          drawer.classList.remove('open');
+          drawerBackdrop.classList.add('hidden');
+        }
+      }
+
+      menuBtn.addEventListener('click', () => toggleDrawer());
+      drawerBackdrop.addEventListener('click', () => closeMobileDrawer());
+
+      // Drawer Tabs
+      function switchTab(tabId) {
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          const isActive = btn.dataset.tab === tabId;
+          btn.className = isActive
+            ? 'nav-tab py-1.5 rounded-lg text-[11px] font-semibold app-surface border shadow-sm flex flex-col items-center justify-center gap-0.5 transition'
+            : 'nav-tab py-1.5 rounded-lg text-[11px] font-medium app-muted hover:opacity-100 flex flex-col items-center justify-center gap-0.5 transition';
+        });
+
+        document.querySelectorAll('.tab-panel').forEach(panel => {
+          const match = panel.id === 'tab-' + tabId;
+          panel.classList.toggle('hidden', !match);
+          panel.classList.toggle('flex', match);
+        });
+      }
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Chats
+      function renderChats() {
+        const listEl = document.getElementById('chatsList');
+        const q = (document.getElementById('chatSearch').value || '').toLowerCase().trim();
+        listEl.innerHTML = '';
+
+        const activeId = getActiveChat().id;
+        const filtered = state.chats
+          .filter(c => {
+            if (!q) return true;
+            if ((c.title || '').toLowerCase().includes(q)) return true;
+            return (c.messages || []).some(m => (m.text || '').toLowerCase().includes(q));
+          })
+          .sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
+
+        if (!filtered.length) {
+          const empty = document.createElement('div');
+          empty.className = 'text-xs app-muted text-center py-6';
+          empty.textContent = 'No chats found.';
+          listEl.appendChild(empty);
           return;
+        }
+
+        filtered.forEach(chat => {
+          const card = document.createElement('div');
+          card.className = 'rounded-xl p-2.5 border flex items-center justify-between gap-2 transition ' +
+            (chat.id === activeId ? 'app-accent-soft' : 'app-surface-2');
+
+          const titleBtn = document.createElement('button');
+          titleBtn.type = 'button';
+          titleBtn.className = 'flex-1 min-w-0 text-left text-xs font-medium truncate';
+          titleBtn.textContent = (chat.pinned ? '📌 ' : '') + (chat.title || 'New Chat');
+          titleBtn.addEventListener('click', () => {
+            state.activeChatId = chat.id;
+            safeSave();
+            renderChats();
+            renderMessages();
+            closeMobileDrawer();
+          });
+
+          const actions = document.createElement('div');
+          actions.className = 'flex items-center gap-1 shrink-0';
+
+          const pinBtn = document.createElement('button');
+          pinBtn.type = 'button';
+          pinBtn.title = chat.pinned ? 'Unpin' : 'Pin';
+          pinBtn.className = 'px-1.5 py-1 rounded-md text-[11px] app-surface border hover:opacity-80';
+          pinBtn.textContent = chat.pinned ? '📍' : '📌';
+          pinBtn.addEventListener('click', () => {
+            chat.pinned = !chat.pinned;
+            safeSave();
+            renderChats();
+          });
+
+          const renBtn = document.createElement('button');
+          renBtn.type = 'button';
+          renBtn.title = 'Rename';
+          renBtn.className = 'px-1.5 py-1 rounded-md text-[11px] app-surface border hover:opacity-80';
+          renBtn.textContent = '✏️';
+          renBtn.addEventListener('click', () => {
+            renameTargetId = chat.id;
+            document.getElementById('renameInput').value = chat.title || '';
+            document.getElementById('renameModal').classList.remove('hidden');
+            document.getElementById('renameInput').focus();
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.title = 'Delete';
+          delBtn.className = 'px-1.5 py-1 rounded-md text-[11px] app-surface border text-red-500 hover:opacity-80';
+          delBtn.textContent = '🗑️';
+          delBtn.addEventListener('click', () => {
+            state.chats = state.chats.filter(c => c.id !== chat.id);
+            if (state.activeChatId === chat.id) {
+              state.activeChatId = state.chats[0] ? state.chats[0].id : null;
+            }
+            safeSave();
+            renderChats();
+            renderMessages();
+          });
+
+          actions.append(pinBtn, renBtn, delBtn);
+          card.append(titleBtn, actions);
+          listEl.appendChild(card);
+        });
+      }
+
+      document.getElementById('chatSearch').addEventListener('input', renderChats);
+      document.getElementById('newChatBtn').addEventListener('click', () => {
+        const fresh = { id: 'chat_' + Date.now(), title: 'New Chat', pinned: false, messages: [] };
+        state.chats.unshift(fresh);
+        state.activeChatId = fresh.id;
+        safeSave();
+        switchTab('chats');
+        renderChats();
+        renderMessages();
+        closeMobileDrawer();
+      });
+
+      // Rename Modal
+      document.getElementById('renameCancelBtn').addEventListener('click', () => {
+        document.getElementById('renameModal').classList.add('hidden');
+        renameTargetId = null;
+      });
+      document.getElementById('renameSaveBtn').addEventListener('click', () => {
+        const val = document.getElementById('renameInput').value.trim();
+        if (renameTargetId && val) {
+          const target = state.chats.find(c => c.id === renameTargetId);
+          if (target) target.title = val;
+          safeSave();
+          renderChats();
+        }
+        document.getElementById('renameModal').classList.add('hidden');
+        renameTargetId = null;
+      });
+
+      // Messages Rendering
+      function renderMessages() {
+        const chat = getActiveChat();
+        chatStream.innerHTML = '';
+
+        if (!chat.messages || chat.messages.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'm-auto text-center px-6 py-10 select-none';
+          empty.innerHTML =
+            '<div class="w-16 h-16 mx-auto mb-3 rounded-2xl app-accent-soft border flex items-center justify-center text-4xl shadow-sm">' +
+              escapeHtml(state.icon || '🐱') +
+            '</div>' +
+            '<div class="text-xl sm:text-2xl font-bold tracking-tight">' +
+              escapeHtml(state.greeting || 'hello Reddy sai') +
+            '</div>';
+          chatStream.appendChild(empty);
+          return;
+        }
+
+        chat.messages.forEach((m, idx) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'flex flex-col ' + (m.role === 'user' ? 'items-end' : 'items-start');
+
+          const bubble = document.createElement('div');
+          bubble.className = 'max-w-[88%] sm:max-w-[78%] rounded-2xl px-4 py-3 text-sm leading-relaxed ' +
+            (m.role === 'user' ? 'app-user-bubble' : 'app-surface border');
+
+          const textEl = document.createElement('div');
+          textEl.className = 'msg-content';
+          textEl.textContent = m.text || '';
+          bubble.appendChild(textEl);
+
+          if (Array.isArray(m.sources) && m.sources.length > 0) {
+            const srcWrap = document.createElement('div');
+            srcWrap.className = 'mt-3 pt-2.5 border-t app-border flex flex-wrap gap-1.5';
+            m.sources.forEach(s => {
+              const a = document.createElement('a');
+              a.href = s.uri;
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              a.className = 'text-[11px] px-2 py-1 rounded-md app-accent-soft border hover:opacity-85 truncate max-w-[220px]';
+              a.textContent = '🔗 ' + (s.title || s.uri);
+              srcWrap.appendChild(a);
+            });
+            bubble.appendChild(srcWrap);
+          }
+
+          wrap.appendChild(bubble);
+
+          if (m.role === 'model' && idx === chat.messages.length - 1 && !abortController) {
+            const regenBtn = document.createElement('button');
+            regenBtn.type = 'button';
+            regenBtn.className = 'mt-1.5 px-2.5 py-1 rounded-lg app-surface-2 border text-[11px] font-medium hover:opacity-90';
+            regenBtn.textContent = '🔄 Regenerate';
+            regenBtn.addEventListener('click', regenerateLast);
+            wrap.appendChild(regenBtn);
+          }
+
+          chatStream.appendChild(wrap);
+        });
+
+        chatStream.scrollTop = chatStream.scrollHeight;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // Notes
+      function renderNotes() {
+        const listEl = document.getElementById('notesList');
+        listEl.innerHTML = '';
+
+        if (!state.notes.length) {
+          const empty = document.createElement('div');
+          empty.className = 'text-xs app-muted text-center py-6';
+          empty.textContent = 'No notes saved yet.';
+          listEl.appendChild(empty);
+          return;
+        }
+
+        state.notes.forEach(note => {
+          const card = document.createElement('div');
+          card.className = 'rounded-xl p-2.5 app-surface-2 border flex flex-col gap-2';
+
+          const txt = document.createElement('div');
+          txt.className = 'text-xs leading-relaxed msg-content';
+          txt.textContent = note.text;
+
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2';
+
+          const ctxBtn = document.createElement('button');
+          ctxBtn.type = 'button';
+          ctxBtn.className = note.useInChat
+            ? 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
+            : 'px-2.5 py-1 rounded-lg text-[11px] font-medium app-surface border app-muted';
+          ctxBtn.textContent = note.useInChat ? '✅ Use in AI Context' : 'Use in AI Context';
+          ctxBtn.addEventListener('click', () => {
+            note.useInChat = !note.useInChat;
+            safeSave();
+            renderNotes();
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'px-2 py-1 rounded-lg text-[11px] app-surface border text-red-500';
+          delBtn.textContent = 'Delete';
+          delBtn.addEventListener('click', () => {
+            state.notes = state.notes.filter(n => n.id !== note.id);
+            safeSave();
+            renderNotes();
+          });
+
+          row.append(ctxBtn, delBtn);
+          card.append(txt, row);
+          listEl.appendChild(card);
+        });
+      }
+
+      document.getElementById('addNoteBtn').addEventListener('click', () => {
+        const inp = document.getElementById('noteInput');
+        const val = inp.value.trim();
+        if (!val) return;
+        state.notes.unshift({ id: 'n_' + Date.now(), text: val, useInChat: false });
+        inp.value = '';
+        safeSave();
+        renderNotes();
+        showToast('Note saved');
+      });
+
+      // Calculator (with intuitive % support)
+      const calcDisplay = document.getElementById('calcDisplay');
+      const calcExpr = document.getElementById('calcExpr');
+      const calcGrid = document.getElementById('calcGrid');
+      const calcKeys = [
+        'C', '⌫', '%', '/',
+        '7', '8', '9', '*',
+        '4', '5', '6', '-',
+        '1', '2', '3', '+',
+        '0', '00', '.', '='
+      ];
+
+      function evalCalcExpression(raw) {
+        let expr = String(raw || '').replace(/[^0-9+\-*/().% ]/g, '').trim();
+        if (!expr) return '0';
+
+        // Handle patterns like 200+10% -> 200+(200*10/100) and 200-10% -> 200-(200*10/100)
+        expr = expr.replace(/(\d+(?:\.\d+)?)\s*([+\-])\s*(\d+(?:\.\d+)?)%/g, '($1$2($1*$3/100))');
+        // Handle standalone percentages like 50% -> (50/100) or 200*10% -> 200*(10/100)
+        expr = expr.replace(/(\d+(?:\.\d+)?)%/g, '($1/100)');
+
+        const result = Function('"use strict"; return (' + expr + ')')();
+        if (typeof result !== 'number' || !Number.isFinite(result)) return 'Error';
+        return String(Math.round(result * 1e10) / 1e10);
+      }
+
+      calcKeys.forEach(key => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isOp = ['C', '⌫', '%', '/', '*', '-', '+'].includes(key);
+        if (key === '=') {
+          btn.className = 'py-2.5 rounded-xl app-accent-bg font-bold text-sm active:scale-95 transition';
+        } else if (isOp) {
+          btn.className = 'py-2.5 rounded-xl app-accent-soft border font-bold text-sm active:scale-95 transition';
+        } else {
+          btn.className = 'py-2.5 rounded-xl app-surface border font-semibold text-sm active:scale-95 transition';
+        }
+        btn.textContent = key;
+
+        btn.addEventListener('click', () => {
+          const cur = calcDisplay.value;
+          if (key === 'C') {
+            calcDisplay.value = '0';
+            calcExpr.textContent = '';
+            return;
+          }
+          if (key === '⌫') {
+            calcDisplay.value = (cur.length <= 1 || cur === 'Error') ? '0' : cur.slice(0, -1);
+            return;
+          }
+          if (key === '=') {
+            try {
+              calcExpr.textContent = cur + ' =';
+              calcDisplay.value = evalCalcExpression(cur);
+            } catch (e) {
+              calcDisplay.value = 'Error';
+            }
+            return;
+          }
+          if (key === '%') {
+            if (cur === 'Error') return;
+            if (!cur.endsWith('%')) {
+              calcDisplay.value = cur + '%';
+            }
+            return;
+          }
+          if (key === '.') {
+            const parts = cur.split(/[+\-*/]/);
+            if (parts[parts.length - 1].includes('.')) return;
+            calcDisplay.value = cur === 'Error' ? '0.' : cur + '.';
+            return;
+          }
+          calcDisplay.value = (cur === '0' || cur === 'Error') ? key : cur + key;
+        });
+
+        calcGrid.appendChild(btn);
+      });
+
+      // Calendar
+      const calDate = document.getElementById('calDate');
+      const calEventInput = document.getElementById('calEventInput');
+      const calEventsList = document.getElementById('calEventsList');
+      calDate.value = new Date().toISOString().slice(0, 10);
+
+      function renderEvents() {
+        const d = calDate.value;
+        const list = (state.events && state.events[d]) ? state.events[d] : [];
+        calEventsList.innerHTML = '';
+
+        if (!list.length) {
+          const empty = document.createElement('div');
+          empty.className = 'text-xs app-muted text-center py-3';
+          empty.textContent = 'No events for this date.';
+          calEventsList.appendChild(empty);
+          return;
+        }
+
+        list.forEach((ev, idx) => {
+          const row = document.createElement('div');
+          row.className = 'rounded-xl px-3 py-2 app-surface border flex items-center justify-between gap-2 text-xs';
+          const span = document.createElement('span');
+          span.className = 'truncate';
+          span.textContent = ev;
+
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'text-red-500 text-xs font-semibold shrink-0 px-1';
+          del.textContent = 'Delete';
+          del.addEventListener('click', () => {
+            state.events[d].splice(idx, 1);
+            safeSave();
+            renderEvents();
+          });
+
+          row.append(span, del);
+          calEventsList.appendChild(row);
+        });
+      }
+
+      calDate.addEventListener('change', renderEvents);
+      document.getElementById('addCalEventBtn').addEventListener('click', () => {
+        const d = calDate.value;
+        const txt = calEventInput.value.trim();
+        if (!d || !txt) return;
+        if (!state.events[d]) state.events[d] = [];
+        state.events[d].push(txt);
+        calEventInput.value = '';
+        safeSave();
+        renderEvents();
+        showToast('Event added');
+      });
+
+      // Alarms & Reminders + Local Song Audio
+      const remTone = document.getElementById('remTone');
+      const localAudioBox = document.getElementById('localAudioBox');
+      const localAudioInput = document.getElementById('localAudioInput');
+      const localAudioName = document.getElementById('localAudioName');
+      const testToneBtn = document.getElementById('testToneBtn');
+      const stopToneBtn = document.getElementById('stopToneBtn');
+
+      function updateLocalAudioBox() {
+        const show = remTone.value === 'local';
+        localAudioBox.classList.toggle('hidden', !show);
+        localAudioBox.classList.toggle('flex', show);
+      }
+
+      remTone.addEventListener('change', updateLocalAudioBox);
+
+      localAudioInput.addEventListener('change', () => {
+        const file = localAudioInput.files && localAudioInput.files[0];
+        if (!file) return;
+        try {
+          if (localAudioUrl) URL.revokeObjectURL(localAudioUrl);
+          localAudioUrl = URL.createObjectURL(file);
+          state.localAudioName = file.name;
+          localAudioName.textContent = 'Selected: ' + file.name;
+          safeSave();
+          showToast('Local song ready');
+        } catch (e) {
+          showToast('Could not load audio file');
+        }
+      });
+
+      function stopAlarmAudio() {
+        if (activeAudioEl) {
+          try {
+            activeAudioEl.pause();
+            activeAudioEl.currentTime = 0;
+          } catch (e) {}
+          activeAudioEl = null;
+        }
+        if (activeOsc) {
+          try { activeOsc.stop(); } catch (e) {}
+          activeOsc = null;
+        }
+        if (activeAudioCtx) {
+          try { activeAudioCtx.close(); } catch (e) {}
+          activeAudioCtx = null;
+        }
+        stopToneBtn.classList.add('hidden');
+      }
+
+      function playAlarmTone(type, loop) {
+        stopAlarmAudio();
+
+        if (type === 'local' && localAudioUrl) {
+          try {
+            activeAudioEl = new Audio(localAudioUrl);
+            activeAudioEl.loop = Boolean(loop);
+            activeAudioEl.play().catch(() => {});
+            stopToneBtn.classList.remove('hidden');
+            return;
+          } catch (e) {}
+        }
+
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          activeAudioCtx = ctx;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          activeOsc = osc;
+
+          const now = ctx.currentTime;
+          if (type === 'pulse') {
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(660, now);
+            gain.gain.setValueAtTime(0.12, now);
+            gain.gain.setValueAtTime(0.0, now + 0.2);
+            gain.gain.setValueAtTime(0.12, now + 0.3);
+            osc.start(now);
+            osc.stop(now + 0.7);
+          } else if (type === 'bell') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(880, now);
+            gain.gain.setValueAtTime(0.18, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 1.0);
+            osc.start(now);
+            osc.stop(now + 1.05);
+          } else {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.3);
+            gain.gain.setValueAtTime(0.16, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+            osc.start(now);
+            osc.stop(now + 0.95);
+          }
+
+          stopToneBtn.classList.remove('hidden');
+          osc.onended = () => stopToneBtn.classList.add('hidden');
         } catch (e) {}
       }
-      startBeepFallback();
-    }
 
-    function startBeepFallback() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        state.audioCtx = new AudioCtx();
-        const beep = function() {
-          if (!state.audioCtx) return;
-          const osc = state.audioCtx.createOscillator();
-          const gain = state.audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.value = 880;
-          gain.gain.value = 0.2;
-          osc.connect(gain);
-          gain.connect(state.audioCtx.destination);
-          osc.start();
-          setTimeout(function() { osc.stop(); }, 350);
-        };
-        beep();
-        state.oscTimer = setInterval(beep, 1000);
-      } catch (e) {}
-    }
-
-    function stopAlarm() {
-      document.getElementById('alarmBanner').classList.remove('show');
-      if (state.oscTimer) {
-        clearInterval(state.oscTimer);
-        state.oscTimer = null;
-      }
-      if (state.audioCtx) {
-        try { state.audioCtx.close(); } catch (e) {}
-        state.audioCtx = null;
-      }
-      if (state.player) {
-        try { state.player.pause(); state.player.currentTime = 0; } catch (e) {}
-        state.player = null;
-      }
-    }
-
-    function addReminder(title, timestampMs) {
-      const id = Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-      state.reminders.push({ id: id, title: title || 'Reminder', time: timestampMs, triggered: false });
-      state.reminders.sort(function(a, b) { return a.time - b.time; });
-      saveAll();
-      renderReminders();
-    }
-
-    function addReminderUI() {
-      const title = document.getElementById('remTitle').value.trim();
-      const dtVal = document.getElementById('remTime').value;
-      if (!dtVal) return;
-      const ms = new Date(dtVal).getTime();
-      if (isNaN(ms)) return;
-      addReminder(title || 'Reminder', ms);
-      document.getElementById('remTitle').value = '';
-    }
-
-    function deleteReminder(id) {
-      state.reminders = state.reminders.filter(function(r) { return r.id !== id; });
-      saveAll();
-      renderReminders();
-    }
-
-    function renderReminders() {
-      const list = document.getElementById('reminderList');
-      list.innerHTML = '';
-      if (!state.reminders.length) {
-        list.innerHTML = '<div class="muted">Reminders em levu.</div>';
-        return;
-      }
-      state.reminders.forEach(function(r) {
-        const div = document.createElement('div');
-        div.className = 'item';
-        const d = new Date(r.time).toLocaleString();
-        div.innerHTML = '<div><strong>' + escapeHtml(r.title) + '</strong><div class="muted">' + escapeHtml(d) + (r.triggered ? ' (Done)' : '') + '</div></div>';
-        const del = document.createElement('button');
-        del.className = 'btn';
-        del.textContent = 'Delete';
-        del.onclick = function() { deleteReminder(r.id); };
-        div.appendChild(del);
-        list.appendChild(div);
+      testToneBtn.addEventListener('click', () => playAlarmTone(remTone.value, false));
+      stopToneBtn.addEventListener('click', stopAlarmAudio);
+      dismissAlarmBtn.addEventListener('click', () => {
+        stopAlarmAudio();
+        alarmBanner.classList.add('hidden');
       });
-    }
 
-    setInterval(function() {
-      const now = Date.now();
-      let changed = false;
-      state.reminders.forEach(function(r) {
-        if (!r.triggered && now >= r.time) {
-          r.triggered = true;
-          changed = true;
-          document.getElementById('alarmText').textContent = r.title;
-          playAlarmSound();
-          addBubble('Reminder: ' + r.title, 'bot', 'te-IN');
+      function renderReminders() {
+        const listEl = document.getElementById('remList');
+        listEl.innerHTML = '';
+
+        if (!state.reminders.length) {
+          const empty = document.createElement('div');
+          empty.className = 'text-xs app-muted text-center py-3';
+          empty.textContent = 'No alarms set.';
+          listEl.appendChild(empty);
+          return;
         }
-      });
-      if (changed) {
-        saveAll();
-        renderReminders();
-      }
-    }, 1000);
 
-    function changeCalMonth(delta) {
-      state.calMonth += delta;
-      if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
-      if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; }
-      renderCalendar();
-    }
+        state.reminders.forEach(r => {
+          const row = document.createElement('div');
+          row.className = 'rounded-xl p-2.5 app-surface border flex items-center justify-between gap-2 text-xs';
 
-    function renderCalendar() {
-      const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-      document.getElementById('calMonthLabel').textContent = monthNames[state.calMonth] + ' ' + state.calYear;
-      const grid = document.getElementById('calGrid');
-      grid.innerHTML = '';
-      ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach(function(d) {
-        const dn = document.createElement('div');
-        dn.className = 'cal-day-name';
-        dn.textContent = d;
-        grid.appendChild(dn);
-      });
-      const firstDay = new Date(state.calYear, state.calMonth, 1).getDay();
-      const daysInMonth = new Date(state.calYear, state.calMonth + 1, 0).getDate();
-      const todayKey = toDateKey(new Date());
+          const info = document.createElement('div');
+          info.className = 'min-w-0';
+          const title = document.createElement('div');
+          title.className = 'font-medium truncate';
+          title.textContent = (r.fired ? '✅ ' : '⏰ ') + r.title;
+          const meta = document.createElement('div');
+          meta.className = 'text-[10px] app-muted';
+          meta.textContent = r.time.replace('T', ' ') + ' • ' + r.tone;
+          info.append(title, meta);
 
-      for (let i = 0; i < firstDay; i++) {
-        const empty = document.createElement('div');
-        empty.className = 'cal-cell empty';
-        grid.appendChild(empty);
-      }
-      for (let day = 1; day <= daysInMonth; day++) {
-        const key = state.calYear + '-' + pad2(state.calMonth + 1) + '-' + pad2(day);
-        const cell = document.createElement('div');
-        cell.className = 'cal-cell';
-        if (key === todayKey) cell.classList.add('today');
-        if (key === state.selectedDate) cell.classList.add('selected');
-        if (state.calEvents[key] && state.calEvents[key].length) cell.classList.add('has-event');
-        cell.textContent = day;
-        cell.onclick = function() {
-          state.selectedDate = key;
-          renderCalendar();
-        };
-        grid.appendChild(cell);
-      }
-      renderCalEvents();
-    }
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'text-red-500 text-xs font-semibold shrink-0 px-1';
+          del.textContent = 'Delete';
+          del.addEventListener('click', () => {
+            state.reminders = state.reminders.filter(x => x.id !== r.id);
+            safeSave();
+            renderReminders();
+          });
 
-    function renderCalEvents() {
-      document.getElementById('selectedDateLabel').textContent = 'Selected Date: ' + state.selectedDate;
-      const list = document.getElementById('calEventList');
-      list.innerHTML = '';
-      const events = state.calEvents[state.selectedDate] || [];
-      if (!events.length) {
-        list.innerHTML = '<div class="muted">Ee date ki events em levu.</div>';
-        return;
-      }
-      events.forEach(function(ev, idx) {
-        const div = document.createElement('div');
-        div.className = 'item';
-        div.innerHTML = '<div>' + escapeHtml(ev) + '</div>';
-        const del = document.createElement('button');
-        del.className = 'btn';
-        del.textContent = 'Delete';
-        del.onclick = function() {
-          state.calEvents[state.selectedDate].splice(idx, 1);
-          if (!state.calEvents[state.selectedDate].length) delete state.calEvents[state.selectedDate];
-          saveAll();
-          renderCalendar();
-        };
-        div.appendChild(del);
-        list.appendChild(div);
-      });
-    }
-
-    function addCalEventUI() {
-      const inp = document.getElementById('calEventInput');
-      const val = inp.value.trim();
-      if (!val) return;
-      if (!state.calEvents[state.selectedDate]) state.calEvents[state.selectedDate] = [];
-      state.calEvents[state.selectedDate].push(val);
-      inp.value = '';
-      saveAll();
-      renderCalendar();
-    }
-
-    function saveMemory(text) {
-      const clean = text.trim();
-      if (!clean) return;
-      state.memories.unshift({ id: Date.now(), text: clean, date: new Date().toLocaleString() });
-      saveAll();
-      renderMemories();
-    }
-
-    function addMemoryUI() {
-      const inp = document.getElementById('memInput');
-      if (!inp.value.trim()) return;
-      saveMemory(inp.value);
-      inp.value = '';
-    }
-
-    function deleteMemory(id) {
-      state.memories = state.memories.filter(function(m) { return m.id !== id; });
-      saveAll();
-      renderMemories();
-    }
-
-    function renderMemories() {
-      const list = document.getElementById('memoryList');
-      list.innerHTML = '';
-      if (!state.memories.length) {
-        list.innerHTML = '<div class="muted">Inka memories em save avaledhu.</div>';
-        return;
-      }
-      state.memories.forEach(function(m) {
-        const div = document.createElement('div');
-        div.className = 'item';
-        div.innerHTML = '<div><div>' + escapeHtml(m.text) + '</div><div class="muted">' + escapeHtml(m.date) + '</div></div>';
-        const del = document.createElement('button');
-        del.className = 'btn';
-        del.textContent = 'Delete';
-        del.onclick = function() { deleteMemory(m.id); };
-        div.appendChild(del);
-        list.appendChild(div);
-      });
-    }
-
-    function parseReminderCommand(text) {
-      const minMatch = text.match(/(\d+)\s*(min|mins|minute|minutes|nimisham|nimishalu|minut)/i);
-      if (minMatch && /(gurthu|remind|alarm|set)/i.test(text)) {
-        const mins = parseInt(minMatch[1], 10);
-        const label = text.replace(minMatch[0], '').replace(/(gurthu\s*chei|remind\s*me|alarm|set)/gi, '').trim() || (mins + ' mins reminder');
-        return { time: Date.now() + mins * 60000, label: label };
-      }
-      const timeMatch = text.match(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\b/i);
-      if (timeMatch && /(gurthu|remind|alarm|ki|ko|at)/i.test(text)) {
-        let h = parseInt(timeMatch[1], 10);
-        const m = timeMatch[2] ? parseInt(timeMatch[2], 10) : 0;
-        const ap = (timeMatch[3] || '').toLowerCase();
-        if (ap === 'pm' && h < 12) h += 12;
-        if (ap === 'am' && h === 12) h = 0;
-        const target = new Date();
-        target.setHours(h, m, 0, 0);
-        if (target.getTime() <= Date.now()) target.setDate(target.getDate() + 1);
-        const label = text.replace(timeMatch[0], '').replace(/(gurthu\s*chei|remind\s*me|alarm|ki|ko|at)/gi, '').trim() || 'Reminder';
-        return { time: target.getTime(), label: label };
-      }
-      return null;
-    }
-
-    async function askExternalBrain(prompt) {
-      if (state.settings.brain === 'gemini' && state.settings.geminiKey) {
-        const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + encodeURIComponent(state.settings.geminiKey);
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+          row.append(info, del);
+          listEl.appendChild(row);
         });
-        const data = await res.json();
-        return (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text) || 'Reply raledhu.';
-      }
-      if (state.settings.brain === 'ollama') {
-        const base = (state.settings.ollamaUrl || 'http://localhost:11434').replace(/\/+$/, '');
-        const model = state.settings.ollamaModel || 'llama3.2';
-        const res = await fetch(base + '/api/generate', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ model: model, prompt: prompt, stream: false })
-        });
-        const data = await res.json();
-        return data.response || 'Ollama nunchi reply raledhu.';
-      }
-      return null;
-    }
-
-    async function generateReply(rawText, lang) {
-      const text = rawText.trim();
-      const lower = text.toLowerCase();
-
-      if (/^(hi|hello|hey|namaskaram|namaste|vanakkam|yo)\b/i.test(lower)) {
-        if (lang === 'te-IN') return 'Hello Reddy Sai! Nenu Kitty. Cheppandi, em sahayam kavali?';
-        if (lang === 'hi-IN') return 'Hello Reddy Sai! Main Kitty hoon. Bataiye, main kya madad kar sakti hoon?';
-        return 'Hello Reddy Sai! I am Kitty. How can I help you?';
       }
 
-      const memMatch = text.match(/(?:gurthu\s*pettuko|gurthupettuko|remember\s*that|yaad\s*rakhna)\s*(.*)/i);
-      if (memMatch && memMatch[1] && memMatch[1].trim()) {
-        saveMemory(memMatch[1].trim());
-        return 'Gurthu pettukunnanu: "' + memMatch[1].trim() + '"';
-      }
-
-      const rem = parseReminderCommand(text);
-      if (rem) {
-        addReminder(rem.label, rem.time);
-        return 'Reminder set chesanu: "' + rem.label + '" at ' + new Date(rem.time).toLocaleTimeString();
-      }
-
-      if (/(em\s*gurthu|what\s*do\s*you\s*remember|kya\s*yaad\s*hai)/i.test(lower)) {
-        if (!state.memories.length) return 'Inka memories em save avaledhu.';
-        return 'Naaku gurthunnayi:\n' + state.memories.slice(0, 6).map(function(m) { return '• ' + m.text; }).join('\n');
-      }
-
-      if (/^(time|ippudu\s*time\s*entha|samayam\s*entha|kya\s*time\s*hua)\b/i.test(lower)) {
-        return 'Ippudu time: ' + new Date().toLocaleTimeString();
-      }
-
-      if (/(today\s*date|ee\s*roju\s*date|aaj\s*ki\s*tarikh|date\s*enti)/i.test(lower)) {
-        return 'Ee roju date: ' + new Date().toDateString();
-      }
-
-      if (state.settings.brain === 'gemini' || state.settings.brain === 'ollama') {
+      document.getElementById('addRemBtn').addEventListener('click', () => {
+        const title = document.getElementById('remTitle').value.trim();
+        const time = document.getElementById('remTime').value;
+        const tone = remTone.value;
+        if (!title || !time) {
+          showToast('Enter alarm label and time');
+          return;
+        }
         try {
-          const ext = await askExternalBrain(text);
-          if (ext) return ext;
+          if ('Notification' in window && Notification.permission === 'default') {
+            Notification.requestPermission().catch(() => {});
+          }
+        } catch (e) {}
+
+        state.reminders.push({ id: 'r_' + Date.now(), title, time, tone, fired: false });
+        document.getElementById('remTitle').value = '';
+        safeSave();
+        renderReminders();
+        showToast('Alarm set');
+      });
+
+      setInterval(() => {
+        const now = Date.now();
+        let changed = false;
+        state.reminders.forEach(r => {
+          if (!r.fired && new Date(r.time).getTime() <= now) {
+            r.fired = true;
+            changed = true;
+            playAlarmTone(r.tone, true);
+            alarmBannerText.textContent = 'Alarm: ' + r.title;
+            alarmBanner.classList.remove('hidden');
+            try {
+              if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification('Kitty AI Alarm', { body: r.title });
+              }
+            } catch (e) {}
+          }
+        });
+        if (changed) {
+          safeSave();
+          renderReminders();
+        }
+      }, 4000);
+
+      // Attachments
+      attachBtn.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', async () => {
+        const files = Array.from(fileInput.files || []);
+        for (const file of files) {
+          if (file.size > 12 * 1024 * 1024) {
+            showToast(file.name + ' exceeds 12MB limit');
+            continue;
+          }
+          try {
+            const base64 = await new Promise((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onload = () => resolve(String(reader.result).split(',')[1]);
+              reader.onerror = reject;
+              reader.readAsDataURL(file);
+            });
+            pendingAttachments.push({
+              name: file.name,
+              mimeType: file.type || 'application/octet-stream',
+              data: base64
+            });
+          } catch (e) {
+            showToast('Failed to read ' + file.name);
+          }
+        }
+        fileInput.value = '';
+        renderAttachments();
+      });
+
+      function renderAttachments() {
+        attachmentBar.innerHTML = '';
+        if (!pendingAttachments.length) {
+          attachmentBar.classList.add('hidden');
+          return;
+        }
+        attachmentBar.classList.remove('hidden');
+        pendingAttachments.forEach((att, idx) => {
+          const pill = document.createElement('div');
+          pill.className = 'px-2.5 py-1 rounded-lg app-surface-2 border text-xs flex items-center gap-2';
+          const name = document.createElement('span');
+          name.className = 'truncate max-w-[160px]';
+          name.textContent = '📎 ' + att.name;
+          const rm = document.createElement('button');
+          rm.type = 'button';
+          rm.className = 'text-red-500 font-bold';
+          rm.textContent = '✕';
+          rm.addEventListener('click', () => {
+            pendingAttachments.splice(idx, 1);
+            renderAttachments();
+          });
+          pill.append(name, rm);
+          attachmentBar.appendChild(pill);
+        });
+      }
+
+      // Voice Mic (Web Speech API with graceful fallback)
+      micBtn.addEventListener('click', () => {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          showToast('Voice input is not supported in this browser.');
+          return;
+        }
+        if (isListening && speechRec) {
+          try { speechRec.stop(); } catch (e) {}
+          return;
+        }
+        try {
+          speechRec = new SR();
+          speechRec.lang = 'en-US';
+          speechRec.interimResults = false;
+          speechRec.onstart = () => {
+            isListening = true;
+            micBtn.classList.add('bg-red-500', 'text-white');
+            showToast('Listening...');
+          };
+          speechRec.onresult = (e) => {
+            const spoken = e.results[0][0].transcript;
+            promptInput.value = (promptInput.value ? promptInput.value + ' ' : '') + spoken;
+            autoResizeInput();
+          };
+          speechRec.onerror = () => {
+            showToast('Microphone unavailable');
+          };
+          speechRec.onend = () => {
+            isListening = false;
+            micBtn.classList.remove('bg-red-500', 'text-white');
+          };
+          speechRec.start();
         } catch (e) {
-          return 'Server connect avvaledhu (' + (e.message || 'error') + '). Settings lo check cheyandi.';
+          isListening = false;
+          micBtn.classList.remove('bg-red-500', 'text-white');
+          showToast('Could not start voice input');
+        }
+      });
+
+      // Gemini API Request
+      async function callGemini(chat) {
+        if (!state.apiKey) {
+          return {
+            text: 'No Gemini API key configured yet. Open Settings (⚙️) to add your API key and enable live AI responses and web search.'
+          };
+        }
+
+        const activeNotes = state.notes
+          .filter(n => n.useInChat)
+          .map(n => '- ' + n.text)
+          .join('\n');
+
+        const systemParts = [
+          state.rules || 'You are Kitty, a helpful personal AI assistant.',
+          'Active mode: ' + state.preset + '.'
+        ];
+        if (activeNotes) {
+          systemParts.push('User Keep Notes context:\n' + activeNotes);
+        }
+
+        const contents = chat.messages.slice(-14).map(m => {
+          const parts = [];
+          if (Array.isArray(m.attachments)) {
+            m.attachments.forEach(a => {
+              parts.push({ inlineData: { mimeType: a.mimeType, data: a.data } });
+            });
+          }
+          parts.push({ text: m.text || 'Analyze the attached file.' });
+          return { role: m.role === 'user' ? 'user' : 'model', parts };
+        });
+
+        const body = {
+          systemInstruction: { parts: [{ text: systemParts.join('\n\n') }] },
+          contents: contents
+        };
+
+        if (state.webSearch) {
+          body.tools = [{ google_search: {} }];
+        }
+
+        abortController = new AbortController();
+        sendBtn.classList.add('hidden');
+        stopBtn.classList.remove('hidden');
+
+        try {
+          const url = 'https://generativelanguage.googleapis.com/v1beta/models/' +
+            encodeURIComponent(state.model) + ':generateContent?key=' +
+            encodeURIComponent(state.apiKey);
+
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body),
+            signal: abortController.signal
+          });
+
+          const data = await res.json();
+          if (!res.ok) {
+            throw new Error((data.error && data.error.message) || ('HTTP ' + res.status));
+          }
+
+          const cand = data.candidates && data.candidates[0];
+          const text = ((cand && cand.content && cand.content.parts) || [])
+            .map(p => p.text || '')
+            .join('')
+            .trim() || 'No response returned.';
+
+          const chunks = (cand && cand.groundingMetadata && cand.groundingMetadata.groundingChunks) || [];
+          const sources = chunks
+            .map(c => c.web)
+            .filter(w => w && w.uri)
+            .slice(0, 6);
+
+          return { text, sources };
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            return { text: 'Generation stopped.' };
+          }
+          return { text: 'Error: ' + (err && err.message ? err.message : 'Request failed') };
+        } finally {
+          abortController = null;
+          sendBtn.classList.remove('hidden');
+          stopBtn.classList.add('hidden');
         }
       }
 
-      const matchedMem = state.memories.find(function(m) { return m.text.toLowerCase().includes(lower); });
-      if (matchedMem) {
-        return 'Memory lo idhi undhi: ' + matchedMem.text;
+      async function sendMessage() {
+        const text = promptInput.value.trim();
+        if (!text && pendingAttachments.length === 0) return;
+
+        const chat = getActiveChat();
+        if (!chat.messages.length || chat.title === 'New Chat') {
+          chat.title = (text || pendingAttachments[0].name).slice(0, 32);
+        }
+
+        chat.messages.push({
+          role: 'user',
+          text: text || ('[Attached ' + pendingAttachments.length + ' file(s)]'),
+          attachments: pendingAttachments.slice()
+        });
+
+        promptInput.value = '';
+        autoResizeInput();
+        pendingAttachments = [];
+        renderAttachments();
+        safeSave();
+        renderChats();
+        renderMessages();
+
+        const reply = await callGemini(chat);
+        chat.messages.push({ role: 'model', text: reply.text, sources: reply.sources || [] });
+        safeSave();
+        renderMessages();
       }
 
-      if (lang === 'te-IN') return 'Arthamayyindi: "' + text + '". Ippudu local mode lo unnanu — reminder, calendar, memory, leda Settings lo API/Ollama set chesi inkonchem details adagachu.';
-      if (lang === 'hi-IN') return 'Samajh gayi: "' + text + '". Abhi main local mode mein hoon — reminder, calendar, yaad rakhne ki cheez, ya Settings mein API/Ollama jod kar aur pooch sakte hain.';
-      return 'Got it: "' + text + '". Currently running in Local Smart mode—you can set reminders, use the calendar, save memories, or connect Gemini/Ollama in Settings.';
-    }
-
-    function setMicActiveUI(active) {
-      const btn = document.getElementById('micBtn');
-      btn.classList.toggle('active', active);
-      btn.textContent = active ? '⏹' : '🎤';
-    }
-
-    async function sendMessage(overrideText) {
-      const input = document.getElementById('chatInput');
-      const text = (typeof overrideText === 'string' ? overrideText : input.value).trim();
-      if (!text) return;
-      if (typeof overrideText !== 'string') input.value = '';
-      const lang = detectLang(text);
-      addBubble(text, 'user', lang);
-      const reply = await generateReply(text, lang);
-      addBubble(reply, 'bot', lang);
-    }
-
-    function toggleMic() {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) {
-        addBubble('Ee browser lo speech recognition support ledhu. Chrome vadandi.', 'bot', 'te-IN');
-        return;
+      async function regenerateLast() {
+        const chat = getActiveChat();
+        if (chat.messages.length && chat.messages[chat.messages.length - 1].role === 'model') {
+          chat.messages.pop();
+        }
+        safeSave();
+        renderMessages();
+        const reply = await callGemini(chat);
+        chat.messages.push({ role: 'model', text: reply.text, sources: reply.sources || [] });
+        safeSave();
+        renderMessages();
       }
-      if (state.listening && state.recognition) {
-        state.recognition.stop();
-        state.listening = false;
-        setMicActiveUI(false);
-        return;
+
+      function autoResizeInput() {
+        promptInput.style.height = 'auto';
+        promptInput.style.height = Math.min(promptInput.scrollHeight, 144) + 'px';
       }
-      const rec = new SR();
-      rec.interimResults = false;
-      rec.maxAlternatives = 1;
-      rec.onresult = function(ev) {
-        const spoken = ev.results[0][0].transcript;
-        sendMessage(spoken);
-      };
-      rec.onerror = function() {
-        state.listening = false;
-        setMicActiveUI(false);
-      };
-      rec.onend = function() {
-        state.listening = false;
-        setMicActiveUI(false);
-      };
-      state.recognition = rec;
-      state.listening = true;
-      setMicActiveUI(true);
-      try {
-        rec.start();
-      } catch (e) {
-        state.listening = false;
-        setMicActiveUI(false);
-      }
-    }
 
-    function calcPress(val) {
-      const disp = document.getElementById('calcDisplay');
-      if (val === 'C') { disp.value = '0'; return; }
-      if (disp.value === '0' && !['+', '-', '*', '/', ')'].includes(val)) disp.value = val;
-      else disp.value += val;
-    }
-
-    function calcBack() {
-      const disp = document.getElementById('calcDisplay');
-      disp.value = disp.value.length > 1 ? disp.value.slice(0, -1) : '0';
-    }
-
-    function calcSolve() {
-      const disp = document.getElementById('calcDisplay');
-      const expr = disp.value.replace(/[^0-9+\-*/().]/g, '');
-      try {
-        const result = Function('"use strict"; return (' + expr + ')')();
-        disp.value = Number.isFinite(result) ? String(result) : 'Error';
-      } catch (e) {
-        disp.value = 'Error';
-      }
-    }
-
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, function(c) {
-        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      promptInput.addEventListener('input', autoResizeInput);
+      promptInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          sendMessage();
+        }
       });
-    }
+      sendBtn.addEventListener('click', sendMessage);
+      stopBtn.addEventListener('click', () => {
+        if (abortController) abortController.abort();
+      });
 
-    applyThemeAndHeader();
-    renderMemories();
-    renderReminders();
-    renderCalendar();
+      // Quick Chips
+      webSearchToggle.addEventListener('click', () => {
+        state.webSearch = !state.webSearch;
+        safeSave();
+        applyHeaderAndTheme();
+      });
+
+      document.querySelectorAll('.chip-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.preset = btn.dataset.preset;
+          safeSave();
+          applyHeaderAndTheme();
+        });
+      });
+
+      // Theme toggle
+      themeBtn.addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        safeSave();
+        applyHeaderAndTheme();
+      });
+
+      // Settings Modal
+      const settingsModal = document.getElementById('settingsModal');
+      settingsBtn.addEventListener('click', () => {
+        document.getElementById('settingGreeting').value = state.greeting || 'hello Reddy sai';
+        document.getElementById('settingIcon').value = state.icon || '🐱';
+        document.getElementById('settingApiKey').value = state.apiKey || '';
+        document.getElementById('settingModel').value = state.model || 'gemini-2.5-flash';
+        document.getElementById('settingRules').value = state.rules || '';
+        settingsModal.classList.remove('hidden');
+      });
+
+      document.getElementById('closeSettingsBtn').addEventListener('click', () => {
+        settingsModal.classList.add('hidden');
+      });
+
+      document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+        state.greeting = document.getElementById('settingGreeting').value.trim() || 'hello Reddy sai';
+        state.icon = document.getElementById('settingIcon').value.trim() || '🐱';
+        state.apiKey = document.getElementById('settingApiKey').value.trim();
+        state.model = document.getElementById('settingModel').value;
+        state.rules = document.getElementById('settingRules').value.trim();
+        safeSave();
+        applyHeaderAndTheme();
+        renderMessages();
+        settingsModal.classList.add('hidden');
+        showToast('Settings saved');
+      });
+
+      // Backup & Restore JSON
+      document.getElementById('exportBtn').addEventListener('click', () => {
+        try {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'kitty-ai-backup.json';
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('Backup exported');
+        } catch (e) {
+          showToast('Backup failed');
+        }
+      });
+
+      const importFile = document.getElementById('importFile');
+      document.getElementById('importBtn').addEventListener('click', () => importFile.click());
+      importFile.addEventListener('change', () => {
+        const f = importFile.files && importFile.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            state = Object.assign(JSON.parse(JSON.stringify(defaultState)), parsed);
+            safeSave();
+            renderAll();
+            showToast('Backup restored');
+          } catch (e) {
+            showToast('Invalid JSON file');
+          }
+        };
+        reader.readAsText(f);
+        importFile.value = '';
+      });
+
+      function renderAll() {
+        applyHeaderAndTheme();
+        switchTab('chats');
+        renderChats();
+        renderMessages();
+        renderNotes();
+        renderEvents();
+        renderReminders();
+        if (state.localAudioName) {
+          localAudioName.textContent = 'Last selected: ' + state.localAudioName;
+        }
+        updateLocalAudioBox();
+      }
+
+      renderAll();
+    })();
   </script>
 </body>
 </html>
